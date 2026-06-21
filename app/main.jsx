@@ -91,6 +91,9 @@ function App() {
   else if (route === "#/zapisy") page = <RecruitmentPage navigate={navigate} />;
   else if (route === "#/kontakt") page = <ContactPage navigate={navigate} />;
   else if (route === "#/prywatnosc") page = <PrivacyPage navigate={navigate} />;
+  else if (route === "#/logowanie") page = <LoginPage navigate={navigate} />;
+  else if (route === "#/rejestracja") page = <RegisterPage navigate={navigate} />;
+  else if (route === "#/reset-hasla") page = <ResetPage navigate={navigate} />;
   else page = <HomePage navigate={navigate} />;
 
   return (
