@@ -40,6 +40,28 @@ gcloud run deploy desiderata \
 ```
 `europe-central2` = Warszawa. `--allow-unauthenticated` = strona publiczna.
 
+## Nadanie roli admin
+
+Aby nadać użytkownikowi rolę administratora (custom claim `admin: true`):
+
+1. **Pobierz klucz konta serwisowego Firebase:**
+   - Otwórz [Firebase Console](https://console.firebase.google.com)
+   - Projekt → Project settings → **Service accounts**
+   - Kliknij **Generate new private key**
+   - Pobierz JSON (`key.json` lub podobnie)
+
+2. **Uruchom skrypt:**
+   ```bash
+   GOOGLE_APPLICATION_CREDENTIALS=/ścieżka/do/key.json node scripts/set-admin.mjs nazwa@example.com
+   ```
+   Skrypt:
+   - Znalezienie użytkownika po e-mailu
+   - Ustawianie custom claim `{ admin: true }`
+   - Wypisanie UID i potwierdzenia
+
+3. **Ważne:** Użytkownik musi się **przelogować**, by claim trafił do ID token.
+   Aż do wylogowania, będzie miał stary token bez uprawnienia admin.
+
 ## Uwagi
 - Strona jest w pełni samowystarczalna — **brak zależności od CDN w runtime**
   (React/ReactDOM lokalnie, fonty lokalnie). Sprawdzone renderem przy całkowicie
