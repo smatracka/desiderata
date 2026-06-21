@@ -220,53 +220,37 @@ function SchedulePage({ navigate }) {
 
 /* ---------------- BIBLIOTECZKA ---------------- */
 function LibraryPage({ navigate }) {
-  const C = window.CONTENT;
-  const [q, setQ] = uS("");
-  const [cat, setCat] = uS("Wszystkie");
-  const [onlyAvail, setOnlyAvail] = uS(false);
-  const cats = ["Wszystkie", ...Array.from(new Set(C.library.map(b => b.cat)))];
-  const books = C.library.filter(b =>
-    (cat === "Wszystkie" || b.cat === cat) &&
-    (!onlyAvail || b.status === "available") &&
-    (b.title.toLowerCase().includes(q.toLowerCase()) || b.author.toLowerCase().includes(q.toLowerCase()))
-  );
+  const { user } = useAuth();
+  const [books, setBooks] = React.useState([]); const [mine, setMine] = React.useState([]); const [msg, setMsg] = React.useState("");
+  const [q, setQ] = React.useState("");
+  React.useEffect(() => { window.DData.listBooks().then(setBooks); if (user) window.DData.myReservations().then(setMine); }, [user]);
+  const reservedByMe = (id) => mine.some((r) => r.bookId === id && r.status !== "returned");
+  const onReserve = async (id) => {
+    if (!user) return navigate("#/logowanie");
+    if (!user.emailVerified) return setMsg("Najpierw zweryfikuj e-mail.");
+    await window.DData.reserveBook(id); window.DData.myReservations().then(setMine);
+  };
+  const shown = books.filter((b) => (b.title + b.author).toLowerCase().includes(q.toLowerCase()));
   return (
     <main id="main" className="page">
-      <PageHero eyebrow="Wirtualna biblioteczka" crumb="Biblioteczka" navigate={navigate}
-        title="Literatura, która pomaga zrozumieć."
-        lead="Książki zakupione w ramach projektu Desiderata 2.0. Sprawdź status pozycji i zarezerwuj ją podczas najbliższego spotkania w klubie." />
-      <section className="section">
-        <div className="wrap">
-          <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center", marginBottom: 32 }}>
-            <div className="field" style={{ margin: 0, flex: "1 1 260px" }}>
-              <input placeholder="Szukaj tytułu lub autora…" value={q} onChange={e => setQ(e.target.value)} aria-label="Szukaj w biblioteczce" />
-            </div>
-            <select className="field" value={cat} onChange={e => setCat(e.target.value)} style={{ margin: 0, width: "auto", padding: "13px 15px", border: "1px solid var(--line-2)", borderRadius: "var(--radius)", background: "var(--surface)", color: "var(--ink)" }} aria-label="Kategoria">
-              {cats.map(c => <option key={c}>{c}</option>)}
-            </select>
-            <label className="checkbox-card" style={{ padding: "11px 16px", margin: 0 }}>
-              <input type="checkbox" checked={onlyAvail} onChange={e => setOnlyAvail(e.target.checked)} />
-              <span className="cc-title" style={{ fontSize: 14 }}>Tylko dostępne</span>
-            </label>
-          </div>
-          <div className="grid-3">
-            {books.map((b, i) => (
-              <Reveal key={i} style={{ transitionDelay: `${(i % 3) * 0.05}s` }}>
-                <article className="card hoverable" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-                  <div className="ph" style={{ aspectRatio: "3/4", marginBottom: 20, borderRadius: "var(--radius-img)" }}>
-                    <Icon.book size={40} sw={1.2} />
-                  </div>
-                  <span className="chip" style={{ alignSelf: "flex-start", marginBottom: 12, padding: "3px 10px", fontSize: 12 }}>{b.cat}</span>
-                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem", marginBottom: 6, lineHeight: 1.2 }}>{b.title}</h3>
-                  <p className="muted" style={{ fontSize: 14, marginBottom: 18, flex: 1 }}>{b.author}</p>
-                  <span className={`badge ${b.status}`} style={{ alignSelf: "flex-start" }}><span className="chip-dot"></span>{b.status === "available" ? "Dostępna" : "Wypożyczona"}</span>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-          {books.length === 0 && <p className="muted" style={{ textAlign: "center", padding: 48 }}>Brak pozycji spełniających kryteria.</p>}
+      <PageHero eyebrow="Wirtualna biblioteczka" crumb="Biblioteczka" navigate={navigate} title="Literatura, która pomaga zrozumieć." lead="Sprawdź dostępność i zarezerwuj książkę online. Odbiór i zwrot potwierdza klub." />
+      <section className="section"><div className="wrap">
+        {msg && <p className="err-msg" style={{ marginBottom: 16 }}>{msg}</p>}
+        <div className="field" style={{ maxWidth: 360, marginBottom: 24 }}><input placeholder="Szukaj…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+        <div className="grid-3">
+          {shown.map((b) => (
+            <article className="card" key={b.id} style={{ display: "flex", flexDirection: "column" }}>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem", marginBottom: 6 }}>{b.title}</h3>
+              <p className="muted" style={{ marginBottom: 16, flex: 1 }}>{b.author}</p>
+              {reservedByMe(b.id)
+                ? <span className="badge available"><span className="chip-dot"></span>Zarezerwowana przez Ciebie</span>
+                : b.status === "available"
+                  ? <button className="btn" onClick={() => onReserve(b.id)}>{user ? "Zarezerwuj" : "Zaloguj się, by zarezerwować"}</button>
+                  : <span className="badge borrowed"><span className="chip-dot"></span>Niedostępna</span>}
+            </article>
+          ))}
         </div>
-      </section>
+      </div></section>
     </main>
   );
 }
