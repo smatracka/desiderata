@@ -49,6 +49,7 @@ const NAV = [
 
 /* ---- HEADER ---- */
 function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, setFontScale }) {
+  const { user } = useAuth();
   const [dropOpen, setDropOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const dropRef = useRef(null);
@@ -125,7 +126,15 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
             title={theme === "dark" ? "Tryb jasny" : "Tryb ciemny"} aria-label="Przełącz tryb jasny/ciemny">
             {theme === "dark" ? <Icon.sun size={19} /> : <Icon.moon size={19} />}
           </button>
-          <a className="btn hide-sm" href="#/zapisy" onClick={go("#/zapisy")} style={{ marginLeft: 4 }}>Zapisz się <Icon.arrow size={17} /></a>
+          {user ? (
+            <>
+              <a className="btn btn-ghost hide-sm" href="#/konto" onClick={go("#/konto")} style={{ marginLeft: 4 }}>{user.displayName || "Konto"}</a>
+              {user.isAdmin && <a className="nav-admin btn-link hide-sm" href="#/admin" onClick={go("#/admin")}>Panel</a>}
+              <button className="tool-btn" title="Wyloguj" onClick={() => window.DAuth.logout()}><Icon.close size={18} /></button>
+            </>
+          ) : (
+            <a className="btn hide-sm" href="#/logowanie" onClick={go("#/logowanie")} style={{ marginLeft: 4 }}>Zaloguj się</a>
+          )}
           <button className="tool-btn menu-btn" onClick={() => setMobile(true)} aria-label="Otwórz menu">
             <Icon.menu size={20} />
           </button>

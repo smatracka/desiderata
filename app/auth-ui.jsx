@@ -99,4 +99,48 @@ function ResetPage({ navigate }) {
   );
 }
 
+function AccountPage({ navigate }) {
+  const { user, loading } = useAuth();
+  const [signups, setSignups] = React.useState([]); const [resv, setResv] = React.useState([]);
+  const [events, setEvents] = React.useState([]); const [books, setBooks] = React.useState([]);
+  React.useEffect(() => {
+    if (!user) return;
+    Promise.all([window.DData.mySignups(), window.DData.myReservations(), window.DData.listEvents(), window.DData.listBooks()])
+      .then(([s, r, e, b]) => { setSignups(s); setResv(r); setEvents(e); setBooks(b); });
+  }, [user]);
+  if (loading) return <main id="main" className="page"><section className="section"><div className="wrap"><p className="muted">Ładowanie…</p></div></section></main>;
+  if (!user) { navigate("#/logowanie"); return null; }
+  const eName = (id) => events.find((e) => e.id === id)?.title || "Wydarzenie";
+  const bName = (id) => books.find((b) => b.id === id)?.title || "Książka";
+  return (
+    <main id="main" className="page"><section className="section"><div className="wrap">
+      <h1 className="display-l" style={{ marginBottom: 8 }}>Cześć, {user.displayName}.</h1>
+      {!user.emailVerified && <p className="err-msg" style={{ marginBottom: 24 }}>Twój e-mail nie jest zweryfikowany. <button className="btn-link" onClick={() => window.DAuth.resendVerification()}>Wyślij link ponownie</button></p>}
+      <div className="grid-2">
+        <div>
+          <h2 className="display-m" style={{ marginBottom: 16 }}>Moje zapisy</h2>
+          {signups.length ? signups.map((s) => (
+            <div key={s.id} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderBottom: "1px solid var(--line)" }}>
+              <span>{eName(s.eventId)}</span>
+              <button className="btn-link" onClick={() => window.DData.cancelSignup(s.id).then(() => setSignups((x) => x.filter((y) => y.id !== s.id)))}>Odwołaj</button>
+            </div>
+          )) : <p className="muted">Brak zapisów.</p>}
+        </div>
+        <div>
+          <h2 className="display-m" style={{ marginBottom: 16 }}>Moje rezerwacje</h2>
+          {resv.length ? resv.map((r) => (
+            <div key={r.id} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderBottom: "1px solid var(--line)" }}>
+              <span>{bName(r.bookId)} <span className="muted">({r.status})</span></span>
+              {r.status === "pending" && <button className="btn-link" onClick={() => window.DData.cancelReservation(r.id).then(() => setResv((x) => x.filter((y) => y.id !== r.id)))}>Anuluj</button>}
+            </div>
+          )) : <p className="muted">Brak rezerwacji.</p>}
+        </div>
+      </div>
+      <hr className="rule" style={{ margin: "32px 0" }} />
+      <button className="btn-link" onClick={() => { if (confirm("Usunąć konto na stałe?")) window.DAuth.deleteAccount().then(() => navigate("#/")); }}>Usuń konto</button>
+    </div></section></main>
+  );
+}
+Object.assign(window, { AccountPage });
+
 Object.assign(window, { LoginPage, RegisterPage, ResetPage, mapAuthErr });
