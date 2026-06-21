@@ -1,136 +1,41 @@
 /* ============================================================
-   Desiderata — formularz rekrutacyjny, kontakt, prywatność
-   Bez bazy danych: dane idą wyłącznie mailto na skrzynkę Stowarzyszenia.
-   Honeypot jako zabezpieczenie antyspamowe.
+   Desiderata — zapisy na wydarzenia (Firestore), kontakt, prywatność
    ============================================================ */
 const { useState: uS3 } = React;
 
-/* ---------------- ZAPISY NA WARSZTATY ---------------- */
-function RecruitmentPage({ navigate }) {
-  const C = window.CONTENT;
-  const [picked, setPicked] = uS3([]);
-  const [form, setForm] = uS3({ name: "", contact: "", note: "", consent: false, website: "" });
-  const [errors, setErrors] = uS3({});
-  const [sent, setSent] = uS3(false);
-
-  const toggle = (n) => setPicked(p => p.includes(n) ? p.filter(x => x !== n) : [...p, n]);
-  const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
-
-  const submit = (e) => {
-    e.preventDefault();
-    if (form.website) return; // honeypot — bot
-    const er = {};
-    if (!form.name.trim()) er.name = "Podaj imię lub pseudonim.";
-    if (picked.length === 0) er.picked = "Zaznacz przynajmniej jeden warsztat.";
-    if (!form.consent) er.consent = "Potrzebujemy Twojej zgody na kontakt.";
-    setErrors(er);
-    if (Object.keys(er).length) return;
-    // budujemy bezpieczny mailto — żadnych danych na serwerze
-    const ws = picked.map(n => C.workshops.find(w => w.n === n)?.title).join(", ");
-    const body = [
-      `Zgłoszenie na warsztaty: ${ws}`,
-      `Imię / pseudonim: ${form.name}`,
-      form.contact ? `Kontakt zwrotny: ${form.contact}` : "Kontakt zwrotny: (nie podano)",
-      form.note ? `Wiadomość: ${form.note}` : "",
-      "", "— Wysłano z formularza desiderata.org.pl",
-    ].filter(Boolean).join("\n");
-    window.location.href = `mailto:${C.org.email}?subject=${encodeURIComponent("Zapis na warsztaty — Desiderata")}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+/* ---------------- ZAPISY NA WYDARZENIA ---------------- */
+function EventsPage({ navigate }) {
+  const { user } = useAuth();
+  const [events, setEvents] = React.useState([]); const [mine, setMine] = React.useState([]); const [msg, setMsg] = React.useState("");
+  const load = () => { window.DData.listEvents().then(setEvents); if (user) window.DData.mySignups().then(setMine); };
+  React.useEffect(load, [user]);
+  const signedUp = (id) => mine.some((s) => s.eventId === id);
+  const onSign = async (id) => {
+    if (!user) return navigate("#/logowanie");
+    if (!user.emailVerified) return setMsg("Najpierw zweryfikuj e-mail (link wysłaliśmy przy rejestracji).");
+    await window.DData.signUp(id); window.DData.mySignups().then(setMine);
   };
-
-  if (sent) {
-    return (
-      <main id="main" className="page">
-        <section className="section" style={{ minHeight: "60vh", display: "grid", placeItems: "center" }}>
-          <div className="wrap wrap-narrow" style={{ textAlign: "center" }}>
-            <div style={{ color: "var(--ink)", marginBottom: 24, display: "flex", justifyContent: "center" }}><Icon.check size={56} sw={1.4} /></div>
-            <h1 className="display-l" style={{ marginBottom: 18 }}>Dziękujemy.</h1>
-            <p className="lead" style={{ marginInline: "auto", marginBottom: 32 }}>
-              Otworzyliśmy Twój program pocztowy z gotową wiadomością. Po jej wysłaniu zgłoszenie trafi bezpośrednio na skrzynkę Stowarzyszenia — odezwiemy się najszybciej, jak to możliwe.
-            </p>
-            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <button className="btn" onClick={() => navigate("#/")}>Wróć na stronę główną</button>
-              <button className="btn btn-ghost" onClick={() => { setSent(false); setPicked([]); setForm({ name: "", contact: "", note: "", consent: false, website: "" }); }}>Wyślij kolejne zgłoszenie</button>
-            </div>
-          </div>
-        </section>
-      </main>
-    );
-  }
-
   return (
     <main id="main" className="page">
-      <PageHero eyebrow="Cyfrowy moduł rekrutacyjny" crumb="Zapisy" navigate={navigate}
-        title="Zapisz się na warsztaty."
-        lead="Wybierz warsztaty, które Cię interesują, i zostaw kontakt. Formularz nie zapisuje danych w żadnej bazie — trafiają one wyłącznie, w sposób szyfrowany, na oficjalną skrzynkę Stowarzyszenia." />
-      <section className="section">
-        <div className="wrap">
-          <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 56 }} className="grid-2">
-            <form onSubmit={submit} noValidate>
-              <fieldset style={{ border: "none", padding: 0, margin: "0 0 36px" }}>
-                <legend style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem", marginBottom: 18, padding: 0 }}>1 · Wybierz warsztaty</legend>
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  {C.workshops.map(w => (
-                    <label key={w.n} className={`checkbox-card ${picked.includes(w.n) ? "checked" : ""}`}>
-                      <input type="checkbox" checked={picked.includes(w.n)} onChange={() => toggle(w.n)} />
-                      <span><span className="cc-title">{w.title}</span><span className="cc-desc">{w.desc}</span></span>
-                    </label>
-                  ))}
-                </div>
-                {errors.picked && <p className="err-msg" style={{ marginTop: 10 }}>{errors.picked}</p>}
-              </fieldset>
-
-              <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
-                <legend style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem", marginBottom: 18, padding: 0 }}>2 · Twoje dane</legend>
-                <div className={`field ${errors.name ? "error" : ""}`}>
-                  <label htmlFor="r-name">Imię lub pseudonim *</label>
-                  <input id="r-name" value={form.name} onChange={set("name")} placeholder="Możesz podać tylko imię" />
-                  {errors.name && <span className="err-msg">{errors.name}</span>}
-                </div>
-                <div className="field">
-                  <label htmlFor="r-contact">Kontakt zwrotny (opcjonalnie)</label>
-                  <input id="r-contact" value={form.contact} onChange={set("contact")} placeholder="E-mail lub telefon — jeśli chcesz, byśmy oddzwonili" />
-                  <span className="hint">Pole nieobowiązkowe. Bez kontaktu również przyjmiemy zgłoszenie.</span>
-                </div>
-                <div className="field">
-                  <label htmlFor="r-note">Wiadomość (opcjonalnie)</label>
-                  <textarea id="r-note" rows={4} value={form.note} onChange={set("note")} placeholder="Jeśli chcesz coś dodać…"></textarea>
-                </div>
-                {/* honeypot — niewidoczne dla człowieka */}
-                <div className="honeypot" aria-hidden="true">
-                  <label htmlFor="website">Nie wypełniaj tego pola</label>
-                  <input id="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set("website")} />
-                </div>
-                <label className={`checkbox-card ${form.consent ? "checked" : ""} ${errors.consent ? "error" : ""}`} style={{ marginTop: 8, borderColor: errors.consent ? "var(--ink)" : undefined }}>
-                  <input type="checkbox" checked={form.consent} onChange={set("consent")} />
-                  <span><span className="cc-title" style={{ fontSize: 14, fontWeight: 500 }}>Zgadzam się, aby Stowarzyszenie skontaktowało się ze mną w sprawie warsztatów. Wiem, że moje dane nie są zapisywane w żadnej bazie danych.</span></span>
-                </label>
-                {errors.consent && <p className="err-msg" style={{ marginTop: 8 }}>{errors.consent}</p>}
-
-                <button type="submit" className="btn" style={{ marginTop: 28 }}>Wyślij zgłoszenie <Icon.arrow size={18} /></button>
-              </fieldset>
-            </form>
-
-            <aside>
-              <div className="card" style={{ position: "sticky", top: 96 }}>
-                <Icon.shield size={40} sw={1.3} style={{ color: "var(--ink)", marginBottom: 18 }} />
-                <h3 className="display-m" style={{ fontSize: "1.3rem", marginBottom: 14 }}>Bezpiecznie i bez śladu</h3>
-                <ul className="tick-list" style={{ fontSize: 15 }}>
-                  <li><Icon.check size={19} /> Brak bazy danych — zero przechowywania na serwerze.</li>
-                  <li><Icon.check size={19} /> Dane trafiają szyfrowane na skrzynkę {C.org.email}.</li>
-                  <li><Icon.check size={19} /> Ochrona antyspamowa bez uciążliwych kodów.</li>
-                  <li><Icon.check size={19} /> Możesz podać sam pseudonim — bez nazwiska.</li>
-                </ul>
-                <hr className="rule" style={{ margin: "22px 0" }} />
-                <p className="muted" style={{ fontSize: 14 }}>Wolisz porozmawiać? Po prostu przyjdź na <a onClick={() => navigate("#/harmonogram")} style={{ cursor: "pointer", borderBottom: "1px solid var(--line-2)" }}>spotkanie otwarte</a>.</p>
-              </div>
-            </aside>
-          </div>
+      <PageHero eyebrow="Wydarzenia i warsztaty" crumb="Zapisy" navigate={navigate} title="Zapisz się na warsztaty." lead="Wybierz wydarzenie i zapisz się jednym kliknięciem. Zapis trafia bezpiecznie do systemu klubu." />
+      <section className="section"><div className="wrap">
+        {msg && <p className="err-msg" style={{ marginBottom: 16 }}>{msg}</p>}
+        <div className="grid-2">
+          {events.map((e) => (
+            <div className="card" key={e.id}>
+              <h3 className="display-m" style={{ fontSize: "1.3rem", marginBottom: 8 }}>{e.title}</h3>
+              <p className="ink2" style={{ marginBottom: 16 }}>{e.description}</p>
+              {signedUp(e.id)
+                ? <span className="badge available"><span className="chip-dot"></span>Jesteś zapisany</span>
+                : <button className="btn" onClick={() => onSign(e.id)}>{user ? "Zapisz się" : "Zaloguj się, by się zapisać"}</button>}
+            </div>
+          ))}
         </div>
-      </section>
+      </div></section>
     </main>
   );
 }
+Object.assign(window, { EventsPage });
 
 /* ---------------- KONTAKT ---------------- */
 function ContactPage({ navigate }) {
@@ -211,4 +116,4 @@ function PrivacyPage({ navigate }) {
   );
 }
 
-Object.assign(window, { RecruitmentPage, ContactPage, PrivacyPage });
+Object.assign(window, { ContactPage, PrivacyPage });

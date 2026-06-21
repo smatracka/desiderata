@@ -122,10 +122,4 @@ window.CONTENT = {
     { date: "12 maja 2026", tag: "Komunikat", title: "Nowe pozycje w biblioteczce terapeutycznej", excerpt: "Dzięki projektowi Desiderata 2.0 nasza biblioteczka wzbogaciła się o kilkanaście nowych tytułów. Zapraszamy do wypożyczania." },
   ],
 
-  workshops: [
-    { n: 1, title: "Warsztat 1 — Fundamenty trzeźwości", desc: "Czym jest uzależnienie i od czego zacząć. Spotkanie wprowadzające dla nowych osób." },
-    { n: 2, title: "Warsztat 2 — Rodzina i współuzależnienie", desc: "Dla bliskich osób uzależnionych. Granice, komunikacja i troska o siebie." },
-    { n: 3, title: "Warsztat 3 — Praca z emocjami", desc: "Rozpoznawanie i nazywanie uczuć. Narzędzia radzenia sobie ze stresem i napięciem." },
-    { n: 4, title: "Warsztat 4 — Schematy DDA", desc: "Dla Dorosłych Dzieci Alkoholików. Praca nad wzorcami wyniesionymi z domu." },
-  ],
 };

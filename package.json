@@ -17,6 +17,7 @@
   "devDependencies": {
     "esbuild": "0.25.0",
     "firebase-tools": "13.20.0",
-    "@firebase/rules-unit-testing": "3.0.4"
+    "@firebase/rules-unit-testing": "3.0.4",
+    "firebase-admin": "12.5.0"
   }
 }
