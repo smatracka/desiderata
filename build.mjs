@@ -49,6 +49,14 @@ async function run() {
   });
   await writeFile(p("dist/app.bundle.js"), result.outputFiles[0].text);
 
+  // 3b. bundel modułu Firebase (z importami → bundle:true)
+  await esbuild({
+    entryPoints: [p("app/firebase/index.js").pathname],
+    bundle: true, minify: true, format: "iife", target: ["es2019"],
+    outfile: p("dist/firebase.bundle.js").pathname,
+    legalComments: "none", write: true,
+  });
+
   // 4. produkcyjne UMD React/ReactDOM (lokalnie, zamiast dev z unpkg).
   //    React 18.3 blokuje deep-require ścieżki umd przez pole "exports",
   //    więc kopiujemy bezpośrednio z node_modules.
@@ -85,6 +93,7 @@ const INDEX_HTML = `<!DOCTYPE html>
   <div id="root"></div>
   <script src="vendor/react.production.min.js"></script>
   <script src="vendor/react-dom.production.min.js"></script>
+  <script src="firebase.bundle.js"></script>
   <script src="app.bundle.js"></script>
 </body>
 </html>
