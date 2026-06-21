@@ -7,7 +7,7 @@
     "build": "node build.mjs",
     "serve": "node build.mjs && cd dist && python3 -m http.server 8080",
     "emulators": "firebase emulators:start --only auth,firestore",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-desiderata 'node --test test/rules/'"
+    "test:rules": "firebase emulators:exec --only firestore --project demo-desiderata 'node --test test/rules/*.mjs'"
   },
   "dependencies": {
     "react": "18.3.1",
