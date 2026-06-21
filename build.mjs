@@ -20,6 +20,7 @@ const SOURCES = [
   "app/pages2.jsx",
   "app/pages3.jsx",
   "app/auth-ui.jsx",
+  "app/admin.jsx",
   "app/main.jsx",
 ];
 

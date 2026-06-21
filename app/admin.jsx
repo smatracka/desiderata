@@ -1,0 +1,63 @@
+/* ============================================================
+   Desiderata — panel administratora
+   ============================================================ */
+function AdminPage({ navigate }) {
+  const { user, loading } = useAuth();
+  const [tab, setTab] = React.useState("zapisy");
+  const [signups, setSignups] = React.useState([]); const [resv, setResv] = React.useState([]);
+  const [events, setEvents] = React.useState([]); const [books, setBooks] = React.useState([]);
+  React.useEffect(() => {
+    if (!user?.isAdmin) return;
+    window.DData.allSignups().then(setSignups); window.DData.allReservations().then(setResv);
+    window.DData.listEvents().then(setEvents); window.DData.listBooks().then(setBooks);
+  }, [user]);
+  if (loading) return <main className="page"><section className="section"><div className="wrap"><p className="muted">Ładowanie…</p></div></section></main>;
+  if (!user?.isAdmin) { navigate("#/"); return null; }
+  const setStatus = (id, status) => window.DData.setReservationStatus(id, status).then(() => window.DData.allReservations().then(setResv));
+  return (
+    <main id="main" className="page"><section className="section"><div className="wrap">
+      <h1 className="display-l" style={{ marginBottom: 24 }}>Panel klubu</h1>
+      <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
+        {["zapisy", "rezerwacje", "wydarzenia", "ksiazki"].map((t) => (
+          <button key={t} className="chip" style={{ background: tab === t ? "var(--ink)" : "transparent", color: tab === t ? "var(--on-ink)" : "var(--ink-2)" }} onClick={() => setTab(t)}>{t}</button>
+        ))}
+      </div>
+      {tab === "zapisy" && <table className="sched"><thead><tr><th>Osoba</th><th>Wydarzenie</th></tr></thead><tbody>
+        {signups.map((s) => <tr key={s.id}><td>{s.displayName}</td><td>{events.find((e) => e.id === s.eventId)?.title || s.eventId}</td></tr>)}
+      </tbody></table>}
+      {tab === "rezerwacje" && <table className="sched"><thead><tr><th>Książka</th><th>Status</th><th>Akcja</th></tr></thead><tbody>
+        {resv.map((r) => <tr key={r.id}>
+          <td>{books.find((b) => b.id === r.bookId)?.title || r.bookId}</td><td>{r.status}</td>
+          <td style={{ display: "flex", gap: 8 }}>
+            <button className="btn-link" onClick={() => setStatus(r.id, "borrowed")}>Wydana</button>
+            <button className="btn-link" onClick={() => setStatus(r.id, "returned")}>Zwrócona</button>
+          </td></tr>)}
+      </tbody></table>}
+      {tab === "wydarzenia" && <EventsAdmin events={events} reload={() => window.DData.listEvents().then(setEvents)} />}
+      {tab === "ksiazki" && <BooksAdmin books={books} reload={() => window.DData.listBooks().then(setBooks)} />}
+    </div></section></main>
+  );
+}
+function EventsAdmin({ events, reload }) {
+  const [f, setF] = React.useState({ title: "", description: "" });
+  const add = async () => { if (!f.title) return; await window.DData.createEvent({ ...f, active: true, startsAt: new Date() }); setF({ title: "", description: "" }); reload(); };
+  return (<div>
+    <div className="field"><label>Tytuł</label><input value={f.title} onChange={(e) => setF((s) => ({ ...s, title: e.target.value }))} /></div>
+    <div className="field"><label>Opis</label><input value={f.description} onChange={(e) => setF((s) => ({ ...s, description: e.target.value }))} /></div>
+    <button className="btn" onClick={add}>Dodaj wydarzenie</button>
+    <hr className="rule" style={{ margin: "20px 0" }} />
+    {events.map((e) => <div key={e.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid var(--line)" }}><span>{e.title}</span><button className="btn-link" onClick={() => window.DData.deleteEvent(e.id).then(reload)}>Usuń</button></div>)}
+  </div>);
+}
+function BooksAdmin({ books, reload }) {
+  const [f, setF] = React.useState({ title: "", author: "", category: "" });
+  const add = async () => { if (!f.title) return; await window.DData.createBook(f); setF({ title: "", author: "", category: "" }); reload(); };
+  return (<div>
+    <div className="field"><label>Tytuł</label><input value={f.title} onChange={(e) => setF((s) => ({ ...s, title: e.target.value }))} /></div>
+    <div className="field"><label>Autor</label><input value={f.author} onChange={(e) => setF((s) => ({ ...s, author: e.target.value }))} /></div>
+    <button className="btn" onClick={add}>Dodaj książkę</button>
+    <hr className="rule" style={{ margin: "20px 0" }} />
+    {books.map((b) => <div key={b.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid var(--line)" }}><span>{b.title} <span className="muted">({b.status})</span></span><button className="btn-link" onClick={() => window.DData.deleteBook(b.id).then(reload)}>Usuń</button></div>)}
+  </div>);
+}
+Object.assign(window, { AdminPage });
