@@ -1,5 +1,5 @@
 import {
-  collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc,
+  collection, addDoc, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc,
   query, where, orderBy, serverTimestamp,
 } from "firebase/firestore";
 import { auth, db } from "./config.js";
@@ -15,7 +15,7 @@ export const DData = {
   updateEvent(id, d) { return updateDoc(doc(db, "events", id), d); },
   deleteEvent(id) { return deleteDoc(doc(db, "events", id)); },
   // signups
-  signUp(eventId) { return addDoc(collection(db, "signups"), { uid: uid(), eventId, displayName: dn(), createdAt: serverTimestamp() }); },
+  signUp(eventId) { return setDoc(doc(db, "signups", `${eventId}_${uid()}`), { uid: uid(), eventId, displayName: dn(), createdAt: serverTimestamp() }); },
   cancelSignup(id) { return deleteDoc(doc(db, "signups", id)); },
   async mySignups() { return rows(await getDocs(query(collection(db, "signups"), where("uid", "==", uid())))); },
   async allSignups() { return rows(await getDocs(query(collection(db, "signups"), orderBy("createdAt", "desc")))); },
