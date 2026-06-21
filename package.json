@@ -5,13 +5,18 @@
   "description": "Klub Abstynenta w Ozimku — strona Stowarzyszenia Desiderata",
   "scripts": {
     "build": "node build.mjs",
-    "serve": "node build.mjs && cd dist && python3 -m http.server 8080"
+    "serve": "node build.mjs && cd dist && python3 -m http.server 8080",
+    "emulators": "firebase emulators:start --only auth,firestore",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-desiderata 'node --test test/rules/'"
   },
   "dependencies": {
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "firebase": "10.13.0"
   },
   "devDependencies": {
-    "esbuild": "0.25.0"
+    "esbuild": "0.25.0",
+    "firebase-tools": "13.20.0",
+    "@firebase/rules-unit-testing": "3.0.4"
   }
 }
