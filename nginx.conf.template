@@ -1,0 +1,29 @@
+server {
+    listen       ${PORT};
+    server_name  _;
+
+    root   /usr/share/nginx/html;
+    index  index.html;
+
+    # Routing aplikacji jest po stronie klienta (hash, #/...), więc serwer
+    # zawsze oddaje index.html dla nieznanych ścieżek.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Babel-standalone pobiera pliki .jsx przez XHR — wymuszamy poprawny typ.
+    location ~ \.jsx$ {
+        default_type application/javascript;
+        add_header Cache-Control "public, max-age=300";
+    }
+
+    # Statyczne zasoby — dłuższy cache.
+    location ~* \.(css|js|svg|png|jpe?g|webp|woff2?)$ {
+        add_header Cache-Control "public, max-age=3600";
+    }
+
+    # Lekka kompresja tekstu (duże SVG-i sporo na tym zyskują).
+    gzip            on;
+    gzip_types      text/css application/javascript image/svg+xml text/html;
+    gzip_min_length 1024;
+}
