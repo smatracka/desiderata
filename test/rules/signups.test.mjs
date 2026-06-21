@@ -7,6 +7,24 @@ let env;
 before(async () => { env = await makeEnv(); });
 after(async () => { await env.cleanup(); });
 
+// [C1] gość (niezalogowany) NIE może czytać signup
+test("[C1] gość nie może czytać signup", async () => {
+  await env.withSecurityRulesDisabled(async (c) => {
+    await setDoc(doc(c.firestore(), "signups/s4-c1"), { uid: "u1", eventId: "e1", displayName: "A", createdAt: 1 });
+  });
+  const guest = ctx(env, undefined);
+  await assertFails(getDoc(doc(guest, "signups/s4-c1")));
+});
+
+// [C3-test] zalogowany NIEzweryfikowany właściciel NIE może skasować własnego signup
+test("[C3] niezweryfikowany właściciel nie może skasować własnego signup", async () => {
+  await env.withSecurityRulesDisabled(async (c) => {
+    await setDoc(doc(c.firestore(), "signups/s-c3"), { uid: "u3", eventId: "e1", displayName: "A", createdAt: 1 });
+  });
+  const unverified = ctx(env, { sub: "u3", email_verified: false });
+  await assertFails(deleteDoc(doc(unverified, "signups/s-c3")));
+});
+
 test("zweryfikowany user tworzy własny zapis; niezweryfikowany nie", async () => {
   const verified = ctx(env, { sub: "u1", email_verified: true });
   const unverified = ctx(env, { sub: "u2", email_verified: false });
