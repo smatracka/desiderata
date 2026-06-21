@@ -86,12 +86,13 @@ function ContactRow({ icon, title, lines, href, action, actionLabel }) {
 function PrivacyPage({ navigate }) {
   const C = window.CONTENT;
   const sections = [
-    { h: "Administrator danych", p: `Administratorem danych jest ${C.org.full} z siedzibą przy ${C.org.addr}, kontakt: ${C.org.email}.` },
-    { h: "Brak bazy danych", p: "Strona została zbudowana w architekturze statycznej (JAMstack). Nie posiada tradycyjnej bazy danych na serwerze. Formularze nie zapisują żadnych informacji po stronie serwera." },
-    { h: "Formularze kontaktowe i rekrutacyjne", p: "Dane wpisane w formularzu (np. imię lub pseudonim, opcjonalny kontakt) są przesyłane bezpośrednio i w sposób szyfrowany na oficjalną skrzynkę pocztową Stowarzyszenia. Nie gromadzimy danych wrażliwych." },
-    { h: "Pliki cookies", p: "Używamy wyłącznie niezbędnych plików cookies, które zapamiętują Twoje preferencje (np. tryb jasny/ciemny, akceptację paska cookies). Nie stosujemy cookies śledzących ani reklamowych." },
-    { h: "Twoje prawa", p: "Masz prawo dostępu do swoich danych, ich sprostowania oraz usunięcia. W tym celu napisz do nas na adres podany powyżej." },
-    { h: "Bezpieczeństwo", p: "Strona działa wyłącznie w szyfrowanym protokole HTTPS (certyfikat SSL Let's Encrypt). Architektura statyczna minimalizuje ryzyko ataków i infekcji złośliwym oprogramowaniem." },
+    { h: "Administrator danych", p: `Administratorem jest ${C.org.full}, ${C.org.addr}, kontakt: ${C.org.email}.` },
+    { h: "Jakie dane przetwarzamy", p: "Przy zakładaniu konta przetwarzamy imię/pseudonim oraz adres e-mail. Zapisy na wydarzenia i rezerwacje książek są powiązane z Twoim kontem." },
+    { h: "Podstawa prawna i cel", p: "Dane przetwarzamy na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO) w celu obsługi konta, zapisów na wydarzenia i rezerwacji biblioteki." },
+    { h: "Podmiot przetwarzający", p: "Dane przechowujemy w usłudze Google Firebase (Google Cloud) jako podmiocie przetwarzającym, w infrastrukturze UE." },
+    { h: "Twoje prawa", p: 'Masz prawo dostępu, sprostowania i usunięcia danych. Konto możesz usunąć samodzielnie w zakładce „Konto” lub pisząc do nas.' },
+    { h: "Okres przechowywania", p: "Dane przechowujemy do czasu usunięcia konta lub cofnięcia zgody." },
+    { h: "Bezpieczeństwo", p: "Połączenie szyfrowane (HTTPS). Dostęp do danych chronią reguły bezpieczeństwa; dane widzi tylko ich właściciel oraz upoważniony zarząd klubu." },
   ];
   return (
     <main id="main" className="page">
@@ -108,7 +109,7 @@ function PrivacyPage({ navigate }) {
             ))}
           </div>
           <div className="card" style={{ marginTop: 40, background: "var(--bg-2)" }}>
-            <p className="muted" style={{ fontSize: 14 }}>Dokument ma charakter poglądowy w prototypie. Ostateczna treść Polityki Prywatności zostanie uzgodniona z Zamawiającym i dostosowana do RODO.</p>
+            <p className="muted" style={{ fontSize: 14 }}>Niniejsza Polityka Prywatności dotyczy działającego serwisu z kontami użytkowników. Obowiązuje od momentu uruchomienia systemu rejestracji i logowania.</p>
           </div>
         </div>
       </section>
