@@ -51,6 +51,7 @@ function ContactPage({ navigate }) {
               <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
                 <ContactRow icon="pin" title="Adres" lines={[C.org.full, C.org.addr]} />
                 <ContactRow icon="mail" title="E-mail" lines={[C.org.email]} href={`mailto:${C.org.email}`} />
+                <ContactRow icon="phone" title="Telefony wsparcia" lines={C.help.phones.map((p) => `${p.name}${p.note ? ` (${p.note})` : ""}: ${p.label}`)} />
                 <ContactRow icon="clock" title="Spotkania" lines={["Piątki o 17:00 — wstęp wolny", "Klub Zdrowia w Ozimku, ul. Wyzwolenia 41"]} action={() => navigate("#/harmonogram")} actionLabel="Szczegóły spotkań" />
                 <ContactRow icon="shield" title="Dane i prywatność" lines={["Nie zbieramy danych wrażliwych.", "Wiadomości trafiają wyłącznie na naszą skrzynkę."]} />
               </div>

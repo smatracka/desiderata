@@ -168,9 +168,37 @@ function HomePage({ navigate }) {
         </div>
       </section>
 
+      {/* ---------------- POMOC ---------------- */}
+      <HelpBand />
+
       {/* ---------------- CTA ---------------- */}
       <CtaBand navigate={navigate} />
     </main>
+  );
+}
+
+/* wspólna sekcja telefonów pomocowych */
+function HelpBand() {
+  const C = window.CONTENT;
+  return (
+    <section className="section-sm" aria-label={C.help.title}>
+      <div className="wrap">
+        <div className="card" style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ maxWidth: "38ch" }}>
+            <h2 className="display-m" style={{ marginBottom: 8 }}>{C.help.title}</h2>
+            <p className="ink2">{C.help.lead}</p>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
+            {C.help.phones.map((p) => (
+              <a key={p.tel} href={`tel:+48${p.tel}`} className="card hoverable" style={{ textDecoration: "none", padding: "16px 22px", minWidth: 180 }}>
+                <span style={{ display: "block", fontWeight: 600, color: "var(--ink)" }}>{p.name}{p.note ? <span className="muted" style={{ fontWeight: 400 }}> · {p.note}</span> : null}</span>
+                <span style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 6, fontFamily: "var(--font-display)", fontSize: 20, color: "var(--ink)" }}><Icon.phone size={18} /> {p.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -201,4 +229,4 @@ function CtaBand({ navigate }) {
   );
 }
 
-Object.assign(window, { HomePage, CtaBand });
+Object.assign(window, { HomePage, CtaBand, HelpBand });
