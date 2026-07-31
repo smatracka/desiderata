@@ -30,8 +30,15 @@ function App() {
   // treść musi być przełączona przed renderem dzieci (czytają window.CONTENT)
   window.setContentLang(lang);
 
-  // theme tweak mirrors header dark toggle
-  uEM(() => { if (t.dark && theme !== "dark") setThemeState("dark"); if (!t.dark && theme === "dark") setThemeState("light"); /* eslint-disable-next-line */ }, [t.dark]);
+  // theme tweak mirrors header dark toggle; pierwszy render pomijamy,
+  // by tweak-default (dark:false) nie nadpisywał motywu zapamiętanego w localStorage
+  const tweakSyncReady = uRM(false);
+  uEM(() => {
+    if (!tweakSyncReady.current) { tweakSyncReady.current = true; return; }
+    if (t.dark && theme !== "dark") setThemeState("dark");
+    if (!t.dark && theme === "dark") setThemeState("light");
+    /* eslint-disable-next-line */
+  }, [t.dark]);
 
   const setTheme = (v) => { setThemeState(v); persistSet("desiderata_theme", v); if ((v === "dark") !== !!t.dark) setTweak("dark", v === "dark"); };
   const setFontScale = (v) => { setFontScaleState(v); persistSet("desiderata_fs", String(v)); };
