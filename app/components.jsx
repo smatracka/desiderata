@@ -233,6 +233,7 @@ function Footer({ navigate }) {
               <a onClick={go("#/biblioteczka")}>Biblioteczka</a>
               <a onClick={go("#/aktualnosci")}>Aktualności</a>
               <a onClick={go("#/kontakt")}>Kontakt</a>
+              <a onClick={go("#/wsparcie")}>Wesprzyj nas</a>
               <a onClick={go("#/prywatnosc")}>Polityka prywatności</a>
             </div>
           </div>

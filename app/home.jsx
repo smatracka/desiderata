@@ -222,6 +222,11 @@ function CtaBand({ navigate }) {
               <button className="btn" onClick={() => navigate("#/zapisy")} style={{ background: "var(--on-ink)", color: "var(--ink)", borderColor: "var(--on-ink)" }}>Zapisz się na warsztaty <Icon.arrow size={18} /></button>
               <button className="btn btn-ghost" onClick={() => navigate("#/kontakt")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>Skontaktuj się z nami</button>
             </div>
+            <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginTop: 16 }}>
+              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/czlonkostwo")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>Zostań członkiem stowarzyszenia</button>
+              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/skladka")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>Zapłać składkę</button>
+              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/darowizna")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>Przekaż darowiznę</button>
+            </div>
           </div>
         </div>
       </div>

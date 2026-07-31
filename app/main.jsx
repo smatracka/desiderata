@@ -89,6 +89,10 @@ function App() {
   else if (route === "#/biblioteczka") page = <LibraryPage navigate={navigate} />;
   else if (route === "#/aktualnosci") page = <NewsPage navigate={navigate} />;
   else if (route === "#/zapisy") page = <EventsPage navigate={navigate} />;
+  else if (route.startsWith("#/wsparcie")) {
+    const anchor = route.split("/")[2];
+    page = <SupportPage navigate={navigate} anchor={anchor} />;
+  }
   else if (route === "#/kontakt") page = <ContactPage navigate={navigate} />;
   else if (route === "#/prywatnosc") page = <PrivacyPage navigate={navigate} />;
   else if (route === "#/logowanie") page = <LoginPage navigate={navigate} />;

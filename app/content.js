@@ -47,6 +47,27 @@ window.CONTENT = {
     note: "Wstęp wolny. Zapraszamy osoby uzależnione, współuzależnione, DDA oraz wszystkich, którym bliska jest idea trzeźwego życia.",
   },
 
+  support: {
+    eyebrow: "Wesprzyj nas",
+    title: "Dołącz do nas albo wesprzyj naszą pracę.",
+    lead: "Stowarzyszenie utrzymuje się ze składek członkowskich, darowizn i dotacji. Każda forma wsparcia przybliża nas do otwarcia Klubu Abstynenta dostępnego codziennie.",
+    account: "numer konta zostanie podany wkrótce",
+    accountNote: "W tytule przelewu wpisz odpowiednio: „składka członkowska” lub „darowizna na cele statutowe”.",
+    member: {
+      title: "Zostań członkiem stowarzyszenia",
+      body: "Członkiem może zostać każdy, komu bliska jest idea trzeźwego życia. Przyjdź na piątkowe spotkanie albo napisz do nas — wypełnisz krótką deklarację członkowską i już jesteś z nami.",
+      cta: "Napisz do nas w sprawie członkostwa",
+    },
+    fee: {
+      title: "Zapłać składkę",
+      body: "Składka członkowska to podstawa naszej codziennej działalności. Wpłać ją przelewem na konto stowarzyszenia.",
+    },
+    donation: {
+      title: "Przekaż darowiznę",
+      body: "Darowizna na cele statutowe wspiera prowadzenie klubu, biblioteczkę terapeutyczną i wydarzenia. Darowiznę można odliczyć od dochodu (art. 26 ust. 1 pkt 9 ustawy o PIT).",
+    },
+  },
+
   help: {
     title: "Potrzebujesz pomocy?",
     lead: "Zadzwoń — po drugiej stronie jest ktoś, kto rozumie.",

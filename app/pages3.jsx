@@ -118,4 +118,50 @@ function PrivacyPage({ navigate }) {
   );
 }
 
-Object.assign(window, { ContactPage, PrivacyPage });
+/* ---------------- WSPARCIE (członkostwo, składka, darowizna) ---------------- */
+function SupportPage({ navigate, anchor }) {
+  const C = window.CONTENT;
+  const S = C.support;
+  React.useEffect(() => {
+    if (!anchor) return;
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`wsparcie-${anchor}`);
+      if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: y, behavior: "smooth" }); }
+    });
+  }, [anchor]);
+  const Account = () => (
+    <div className="card" style={{ background: "var(--bg-2)", marginTop: 18 }}>
+      <p className="muted" style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 6 }}>Konto do wpłat</p>
+      <p style={{ fontFamily: "var(--font-display)", fontSize: 19 }}>{S.account}</p>
+      <p className="muted" style={{ fontSize: 14, marginTop: 8 }}>{C.org.full}, {C.org.addr}</p>
+      <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>{S.accountNote}</p>
+    </div>
+  );
+  return (
+    <main id="main" className="page">
+      <PageHero eyebrow={S.eyebrow} crumb="Wsparcie" navigate={navigate} title={S.title} lead={S.lead} />
+      <section className="section">
+        <div className="wrap wrap-narrow" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+          <div className="card" id="wsparcie-czlonkostwo">
+            <h2 className="display-m" style={{ marginBottom: 12 }}>{S.member.title}</h2>
+            <p className="ink2" style={{ marginBottom: 18 }}>{S.member.body}</p>
+            <a className="btn" href={`mailto:${C.org.email}?subject=${encodeURIComponent("Członkostwo w Stowarzyszeniu Desiderata")}`}>{S.member.cta} <Icon.arrow size={17} /></a>
+          </div>
+          <div className="card" id="wsparcie-skladka">
+            <h2 className="display-m" style={{ marginBottom: 12 }}>{S.fee.title}</h2>
+            <p className="ink2">{S.fee.body}</p>
+            <Account />
+          </div>
+          <div className="card" id="wsparcie-darowizna">
+            <h2 className="display-m" style={{ marginBottom: 12 }}>{S.donation.title}</h2>
+            <p className="ink2">{S.donation.body}</p>
+            <Account />
+          </div>
+        </div>
+      </section>
+      <HelpBand />
+    </main>
+  );
+}
+
+Object.assign(window, { ContactPage, PrivacyPage, SupportPage });
