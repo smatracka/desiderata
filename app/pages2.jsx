@@ -224,8 +224,17 @@ function LibraryPage({ navigate }) {
 }
 
 /* ---------------- AKTUALNOŚCI ---------------- */
+/* "2026-07-31" -> "31 lipca 2026" (uk-UA dla wersji ukraińskiej) */
+function fmtNewsDate(iso, lang) {
+  const d = new Date(`${iso}T12:00:00`);
+  if (isNaN(d)) return iso || "";
+  return d.toLocaleDateString(lang === "ua" ? "uk-UA" : "pl-PL", { day: "numeric", month: "long", year: "numeric" });
+}
+
 function NewsPage({ navigate }) {
-  const C = window.CONTENT;
+  const [news, setNews] = React.useState(null);
+  React.useEffect(() => { window.DData.listNews().then(setNews).catch(() => setNews([])); }, []);
+  const first = news && news[0];
   return (
     <main id="main" className="page">
       <PageHero eyebrow="Aktualności" crumb="Aktualności" navigate={navigate}
@@ -233,42 +242,46 @@ function NewsPage({ navigate }) {
         lead="Relacje z warsztatów, wydarzenia, komunikaty zarządu i zdjęcia z naszych spotkań." />
       <section className="section">
         <div className="wrap">
-          {/* wyróżniony */}
-          <Reveal>
-            <a onClick={() => {}} className="card hoverable" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, padding: 0, overflow: "hidden", marginBottom: 48, cursor: "pointer" }}>
-              <Placeholder ratio="16/10" label="Zdjęcie z warsztatu" motif="person" style={{ borderRadius: 0, border: "none" }} />
-              <div style={{ padding: "clamp(28px,4vw,48px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
-                  <span className="chip" style={{ padding: "4px 11px", fontSize: 12 }}>{C.news[0].tag}</span>
-                  <span className="muted" style={{ fontSize: 13 }}>{C.news[0].date}</span>
-                </span>
-                <h2 className="display-m" style={{ marginBottom: 16 }}>{C.news[0].title}</h2>
-                <p className="ink2" style={{ marginBottom: 24 }}>{C.news[0].excerpt}</p>
-                <span className="btn-link" style={{ alignSelf: "flex-start" }}>Czytaj relację <Icon.arrow size={16} /></span>
-              </div>
-            </a>
-          </Reveal>
-          <div className="grid-news">
-            {C.news.map((n, i) => (
-              <Reveal key={i} style={{ transitionDelay: `${i * 0.06}s` }}>
-                <article className="card hoverable" style={{ display: "flex", flexDirection: "column", height: "100%", padding: 0, overflow: "hidden", cursor: "pointer" }}>
-                  <Placeholder ratio="16/10" label="Zdjęcie" motif={i % 2 ? "star" : "grass"} style={{ borderRadius: 0, border: "none", borderBottom: "1px solid var(--line)" }} />
-                  <div style={{ padding: 28, display: "flex", flexDirection: "column", flex: 1 }}>
-                    <span style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 14 }}>
-                      <span className="chip" style={{ padding: "3px 10px", fontSize: 12 }}>{n.tag}</span>
-                      <span className="muted" style={{ fontSize: 13 }}>{n.date}</span>
-                    </span>
-                    <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", marginBottom: 12, lineHeight: 1.2 }}>{n.title}</h3>
-                    <p className="muted" style={{ fontSize: 14.5, flex: 1 }}>{n.excerpt}</p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          {news === null && <p className="muted">Ładowanie…</p>}
+          {news && news.length === 0 && <p className="muted">Nie ma jeszcze żadnych aktualności.</p>}
+          {first && (
+            <Reveal>
+              <article className="card" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, padding: 0, overflow: "hidden", marginBottom: 48 }}>
+                <Placeholder ratio="16/10" label="Zdjęcie z warsztatu" motif="person" style={{ borderRadius: 0, border: "none" }} />
+                <div style={{ padding: "clamp(28px,4vw,48px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                  <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
+                    <span className="chip" style={{ padding: "4px 11px", fontSize: 12 }}>{first.tag}</span>
+                    <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(first.date)}</span>
+                  </span>
+                  <h2 className="display-m" style={{ marginBottom: 16 }}>{first.title}</h2>
+                  <p className="ink2">{first.excerpt}</p>
+                </div>
+              </article>
+            </Reveal>
+          )}
+          {news && news.length > 1 && (
+            <div className="grid-news">
+              {news.slice(1).map((n, i) => (
+                <Reveal key={n.id} style={{ transitionDelay: `${i * 0.06}s` }}>
+                  <article className="card" style={{ display: "flex", flexDirection: "column", height: "100%", padding: 0, overflow: "hidden" }}>
+                    <Placeholder ratio="16/10" label="Zdjęcie" motif={i % 2 ? "star" : "grass"} style={{ borderRadius: 0, border: "none", borderBottom: "1px solid var(--line)" }} />
+                    <div style={{ padding: 28, display: "flex", flexDirection: "column", flex: 1 }}>
+                      <span style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 14 }}>
+                        <span className="chip" style={{ padding: "3px 10px", fontSize: 12 }}>{n.tag}</span>
+                        <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(n.date)}</span>
+                      </span>
+                      <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", marginBottom: 12, lineHeight: 1.2 }}>{n.title}</h3>
+                      <p className="muted" style={{ fontSize: 14.5, flex: 1 }}>{n.excerpt}</p>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </main>
   );
 }
 
-Object.assign(window, { PageHero, ZonePage, AboutPage, SchedulePage, LibraryPage, NewsPage });
+Object.assign(window, { PageHero, ZonePage, AboutPage, SchedulePage, LibraryPage, NewsPage, fmtNewsDate });

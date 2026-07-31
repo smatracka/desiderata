@@ -133,21 +133,4 @@ window.CONTENT = {
     { day: "Piątek", dayN: 5, time: "17:00", group: "Spotkanie Klubu Abstynenta", zone: "Spotkanie otwarte", room: "Klub Zdrowia, ul. Wyzwolenia 41" },
   ],
 
-  library: [
-    { title: "Anonimowi Alkoholicy", author: "Wspólnota AA", cat: "Podstawy", status: "available" },
-    { title: "Wytrwać w trzeźwości", author: "Terry Gorski", cat: "Nawroty", status: "borrowed" },
-    { title: "Toksyczni rodzice", author: "Susan Forward", cat: "DDA", status: "available" },
-    { title: "Zrozumieć współuzależnienie", author: "Pia Mellody", cat: "Al-Anon", status: "available" },
-    { title: "Dorosłe Dzieci Alkoholików", author: "Janet G. Woititz", cat: "DDA", status: "borrowed" },
-    { title: "Codzienne refleksje", author: "Wspólnota AA", cat: "Codzienność", status: "available" },
-    { title: "Drugie życie. O wychodzeniu z nałogu", author: "praca zbiorowa", cat: "Świadectwa", status: "available" },
-    { title: "Granice. Kiedy mówić TAK, jak mówić NIE", author: "Cloud, Townsend", cat: "Al-Anon", status: "borrowed" },
-  ],
-
-  news: [
-    { date: "8 czerwca 2026", tag: "Warsztaty", title: "Warsztat 3: Praca z emocjami — relacja ze spotkania", excerpt: "Sobotni warsztat zgromadził rekordową liczbę uczestników. Dziękujemy wszystkim za otwartość i wspólny czas." },
-    { date: "24 maja 2026", tag: "Wydarzenie", title: "Majówka trzeźwości nad Jeziorem Turawskim", excerpt: "Wspólne wyjście, ognisko i rozmowy do późna. Tak wygląda zabawa bez procentów — i było naprawdę dobrze." },
-    { date: "12 maja 2026", tag: "Komunikat", title: "Nowe pozycje w biblioteczce terapeutycznej", excerpt: "Dzięki projektowi Desiderata 2.0 nasza biblioteczka wzbogaciła się o kilkanaście nowych tytułów. Zapraszamy do wypożyczania." },
-  ],
-
 };

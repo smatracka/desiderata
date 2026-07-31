@@ -52,15 +52,39 @@ function EventsAdmin({ events, reload }) {
     {events.map((e) => <div key={e.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid var(--line)" }}><span>{e.title}</span><button className="btn-link" onClick={() => window.DData.deleteEvent(e.id).then(reload)}>Usuń</button></div>)}
   </div>);
 }
+const BOOK_EMPTY = { title: "", author: "", category: "", status: "available" };
 function BooksAdmin({ books, reload }) {
-  const [f, setF] = React.useState({ title: "", author: "", category: "" });
-  const add = async () => { if (!f.title) return; await window.DData.createBook(f); setF({ title: "", author: "", category: "" }); reload(); };
+  const [f, setF] = React.useState(BOOK_EMPTY);
+  const [editId, setEditId] = React.useState(null);
+  const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
+  const save = async () => {
+    if (!f.title) return;
+    const { id, ...data } = f;
+    if (editId) await window.DData.updateBook(editId, data);
+    else await window.DData.createBook(data);
+    setF(BOOK_EMPTY); setEditId(null); reload();
+  };
   return (<div>
-    <div className="field"><label>Tytuł</label><input value={f.title} onChange={(e) => setF((s) => ({ ...s, title: e.target.value }))} /></div>
-    <div className="field"><label>Autor</label><input value={f.author} onChange={(e) => setF((s) => ({ ...s, author: e.target.value }))} /></div>
-    <button className="btn" onClick={add}>Dodaj książkę</button>
+    <div className="field"><label>Tytuł</label><input value={f.title} onChange={set("title")} /></div>
+    <div className="field"><label>Autor</label><input value={f.author} onChange={set("author")} /></div>
+    <div className="field"><label>Kategoria</label><input value={f.category || ""} onChange={set("category")} /></div>
+    <div className="field"><label>Status</label>
+      <select value={f.status} onChange={set("status")}>
+        <option value="available">dostępna</option>
+        <option value="borrowed">wypożyczona</option>
+      </select></div>
+    <div style={{ display: "flex", gap: 10 }}>
+      <button className="btn" onClick={save}>{editId ? "Zapisz zmiany" : "Dodaj książkę"}</button>
+      {editId && <button className="btn btn-ghost" onClick={() => { setEditId(null); setF(BOOK_EMPTY); }}>Anuluj</button>}
+    </div>
     <hr className="rule" style={{ margin: "20px 0" }} />
-    {books.map((b) => <div key={b.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid var(--line)" }}><span>{b.title} <span className="muted">({b.status})</span></span><button className="btn-link" onClick={() => window.DData.deleteBook(b.id).then(reload)}>Usuń</button></div>)}
+    {books.map((b) => <div key={b.id} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "10px 0", borderBottom: "1px solid var(--line)" }}>
+      <span>{b.title} <span className="muted">({b.status === "available" ? "dostępna" : "wypożyczona"})</span></span>
+      <span style={{ display: "flex", gap: 8, flex: "none" }}>
+        <button className="btn-link" onClick={() => { setEditId(b.id); setF({ ...BOOK_EMPTY, ...b }); }}>Edytuj</button>
+        <button className="btn-link" onClick={() => window.DData.deleteBook(b.id).then(reload)}>Usuń</button>
+      </span>
+    </div>)}
   </div>);
 }
 const NEWS_EMPTY = { date: "", tag: "", title: "", excerpt: "", titleUa: "", excerptUa: "" };

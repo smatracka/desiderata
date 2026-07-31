@@ -4,6 +4,12 @@
 function HomePage({ navigate }) {
   const C = window.CONTENT;
   const go = (p) => (e) => { e.preventDefault(); navigate(p); };
+  const [homeNews, setHomeNews] = React.useState([]);
+  const [homeBooks, setHomeBooks] = React.useState([]);
+  React.useEffect(() => {
+    window.DData.listNews().then((n) => setHomeNews(n.slice(0, 2))).catch(() => {});
+    window.DData.listBooks().then((b) => setHomeBooks(b.slice(0, 3))).catch(() => {});
+  }, []);
 
   return (
     <main id="main" className="page">
@@ -138,8 +144,9 @@ function HomePage({ navigate }) {
               <h2 className="display-m" style={{ marginBottom: 14 }}>Wirtualna biblioteczka</h2>
               <p className="ink2" style={{ marginBottom: 24 }}>Literatura psychologiczna i terapeutyczna zakupiona w ramach projektu. Sprawdź, co jest dostępne i zarezerwuj książkę na spotkaniu.</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 28 }}>
-                {C.library.slice(0, 3).map((b, i) => (
-                  <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, paddingBottom: 12, borderBottom: "1px solid var(--line)" }}>
+                {homeBooks.length === 0 && <p className="muted">Biblioteczka jest właśnie uzupełniana.</p>}
+                {homeBooks.map((b) => (
+                  <div key={b.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, paddingBottom: 12, borderBottom: "1px solid var(--line)" }}>
                     <span><span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>{b.title}</span><span className="muted" style={{ display: "block", fontSize: 13 }}>{b.author}</span></span>
                     <span className={`badge ${b.status}`}><span className="chip-dot"></span>{b.status === "available" ? "Dostępna" : "Wypożyczona"}</span>
                   </div>
@@ -152,11 +159,12 @@ function HomePage({ navigate }) {
               <h2 className="display-m" style={{ marginBottom: 14 }}>Aktualności</h2>
               <p className="ink2" style={{ marginBottom: 24 }}>Relacje z warsztatów, wydarzenia i bieżące komunikaty zarządu.</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-                {C.news.slice(0, 2).map((n, i) => (
-                  <a key={i} onClick={go("#/aktualnosci")} href="#/aktualnosci" style={{ textDecoration: "none", display: "block", paddingBottom: 18, borderBottom: "1px solid var(--line)" }}>
+                {homeNews.length === 0 && <p className="muted">Wkrótce pojawią się pierwsze wpisy.</p>}
+                {homeNews.map((n) => (
+                  <a key={n.id} onClick={go("#/aktualnosci")} href="#/aktualnosci" style={{ textDecoration: "none", display: "block", paddingBottom: 18, borderBottom: "1px solid var(--line)" }}>
                     <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 8 }}>
                       <span className="chip" style={{ padding: "3px 10px", fontSize: 12 }}>{n.tag}</span>
-                      <span className="muted" style={{ fontSize: 13 }}>{n.date}</span>
+                      <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(n.date)}</span>
                     </span>
                     <span style={{ fontFamily: "var(--font-display)", fontSize: 20, display: "block", color: "var(--ink)" }}>{n.title}</span>
                   </a>
