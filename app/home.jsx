@@ -23,7 +23,7 @@ function HomePage({ navigate }) {
           <div style={{ display: "grid", gridTemplateColumns: "1.35fr 1fr", gap: 56, alignItems: "end" }} className="hero-grid">
             <div>
               <h1 className="display-xl" style={{ marginBottom: 28 }}>
-                Jest miejsce,<br /><span className="serif-italic">gdzie można</span> odetchnąć.
+                {C.hero.titleParts.pre}<br /><span className="serif-italic">{C.hero.titleParts.italic}</span> {C.hero.titleParts.post}
               </h1>
               <p className="lead" style={{ marginBottom: 36 }}>{C.hero.lead}</p>
               <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
@@ -38,7 +38,7 @@ function HomePage({ navigate }) {
           </div>
         </div>
         <div className="wrap" style={{ marginTop: 64, position: "relative" }}>
-          <Placeholder ratio="21/8" label="Zdjęcie wspólnoty / wnętrza klubu" motif="grass" />
+          <Placeholder ratio="21/8" label={C.ui.ph.community} motif="grass" />
           <Ink name="walkTogether" className="ink-auto" w={150}
             style={{ position: "absolute", right: "6%", bottom: -10, opacity: .92 }} />
         </div>
@@ -53,7 +53,7 @@ function HomePage({ navigate }) {
             <Reveal>
               <div className="ph" style={{ aspectRatio: "4/5", position: "relative" }}>
                 <Ink name="figRun" className="ink-auto" w={130} style={{ opacity: .9 }} />
-                <span className="ph-label">Spotkanie grupy wsparcia</span>
+                <span className="ph-label">{C.ui.ph.groupMeeting}</span>
               </div>
             </Reveal>
             <Reveal>
@@ -62,8 +62,8 @@ function HomePage({ navigate }) {
               <p className="lead" style={{ marginBottom: 20, fontSize: "1.12rem" }}>{C.intro.body}</p>
               <p className="ink2" style={{ marginBottom: 32 }}>{C.intro.appeal}</p>
               <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
-                <button className="btn" onClick={() => navigate("#/kontakt")}>Skontaktuj się z nami <Icon.arrow size={18} /></button>
-                <button className="btn-link" onClick={() => navigate("#/o-nas")}>Poznaj naszą historię <Icon.arrow size={16} /></button>
+                <button className="btn" onClick={() => navigate("#/kontakt")}>{C.ui.common.contactUs} <Icon.arrow size={18} /></button>
+                <button className="btn-link" onClick={() => navigate("#/o-nas")}>{C.ui.common.ourStory} <Icon.arrow size={16} /></button>
               </div>
             </Reveal>
           </div>
@@ -89,9 +89,9 @@ function HomePage({ navigate }) {
       <section className="section" id="strefy">
         <div className="wrap">
           <div style={{ maxWidth: "52ch", marginBottom: 56 }}>
-            <p className="eyebrow" style={{ marginBottom: 20 }}>Trzy strefy wsparcia</p>
-            <h2 className="display-l" style={{ marginBottom: 18 }}>Każdy znajdzie tu swoje miejsce.</h2>
-            <p className="lead">Niezależnie od tego, czy walczysz z własnym nałogiem, żyjesz obok osoby uzależnionej, czy nosisz w sobie doświadczenia z dzieciństwa — jest grupa, która Cię zrozumie.</p>
+            <p className="eyebrow" style={{ marginBottom: 20 }}>{C.ui.home.zonesEyebrow}</p>
+            <h2 className="display-l" style={{ marginBottom: 18 }}>{C.ui.home.zonesTitle}</h2>
+            <p className="lead">{C.ui.home.zonesLead}</p>
           </div>
           <div className="grid-3">
             {C.zones.map((z, i) => {
@@ -103,7 +103,7 @@ function HomePage({ navigate }) {
                     <span className="chip" style={{ marginBottom: 16, alignSelf: "flex-start" }}>{z.tag}</span>
                     <h3 className="display-m" style={{ marginBottom: 12 }}>{z.name}</h3>
                     <p className="ink2" style={{ marginBottom: 24, flex: 1 }}>{z.lead}</p>
-                    <span className="btn-link" style={{ alignSelf: "flex-start" }}>Wejdź do strefy <Icon.arrow size={16} /></span>
+                    <span className="btn-link" style={{ alignSelf: "flex-start" }}>{C.ui.common.readMore} <Icon.arrow size={16} /></span>
                   </a>
                 </Reveal>
               );
@@ -117,10 +117,10 @@ function HomePage({ navigate }) {
         <div className="wrap">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, marginBottom: 40, flexWrap: "wrap" }}>
             <div>
-              <p className="eyebrow" style={{ marginBottom: 18 }}>Spotkania</p>
-              <h2 className="display-l">Najbliższe spotkanie.</h2>
+              <p className="eyebrow" style={{ marginBottom: 18 }}>{C.ui.home.schedEyebrow}</p>
+              <h2 className="display-l">{C.ui.home.schedTitle}</h2>
             </div>
-            <button className="btn btn-ghost" onClick={() => navigate("#/harmonogram")}>Szczegóły spotkań <Icon.calendar size={17} /></button>
+            <button className="btn btn-ghost" onClick={() => navigate("#/harmonogram")}>{C.ui.common.meetingDetails} <Icon.calendar size={17} /></button>
           </div>
           <div className="card" style={{ padding: 0, overflow: "hidden" }}>
             {C.schedule.slice(0, 4).map((s, i) => (
@@ -141,25 +141,25 @@ function HomePage({ navigate }) {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }} className="grid-2">
             <Reveal>
               <div style={{ color: "var(--ink)", marginBottom: 24 }}><Icon.book size={40} sw={1.2} /></div>
-              <h2 className="display-m" style={{ marginBottom: 14 }}>Wirtualna biblioteczka</h2>
-              <p className="ink2" style={{ marginBottom: 24 }}>Literatura psychologiczna i terapeutyczna zakupiona w ramach projektu. Sprawdź, co jest dostępne i zarezerwuj książkę na spotkaniu.</p>
+              <h2 className="display-m" style={{ marginBottom: 14 }}>{C.ui.home.libTitle}</h2>
+              <p className="ink2" style={{ marginBottom: 24 }}>{C.ui.home.libLead}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 28 }}>
-                {homeBooks.length === 0 && <p className="muted">Biblioteczka jest właśnie uzupełniana.</p>}
+                {homeBooks.length === 0 && <p className="muted">{C.ui.home.libEmpty}</p>}
                 {homeBooks.map((b) => (
                   <div key={b.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, paddingBottom: 12, borderBottom: "1px solid var(--line)" }}>
                     <span><span style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>{b.title}</span><span className="muted" style={{ display: "block", fontSize: 13 }}>{b.author}</span></span>
-                    <span className={`badge ${b.status}`}><span className="chip-dot"></span>{b.status === "available" ? "Dostępna" : "Wypożyczona"}</span>
+                    <span className={`badge ${b.status}`}><span className="chip-dot"></span>{b.status === "available" ? C.ui.common.available : C.ui.common.borrowed}</span>
                   </div>
                 ))}
               </div>
-              <button className="btn-link" onClick={() => navigate("#/biblioteczka")}>Przeglądaj biblioteczkę <Icon.arrow size={16} /></button>
+              <button className="btn-link" onClick={() => navigate("#/biblioteczka")}>{C.ui.common.browseLibrary} <Icon.arrow size={16} /></button>
             </Reveal>
             <Reveal>
               <Ink name="mouth" className="ink-auto" w={64} style={{ marginBottom: 20 }} aria-hidden="true" />
-              <h2 className="display-m" style={{ marginBottom: 14 }}>Aktualności</h2>
-              <p className="ink2" style={{ marginBottom: 24 }}>Relacje z warsztatów, wydarzenia i bieżące komunikaty zarządu.</p>
+              <h2 className="display-m" style={{ marginBottom: 14 }}>{C.ui.home.newsTitle}</h2>
+              <p className="ink2" style={{ marginBottom: 24 }}>{C.ui.home.newsLead}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-                {homeNews.length === 0 && <p className="muted">Wkrótce pojawią się pierwsze wpisy.</p>}
+                {homeNews.length === 0 && <p className="muted">{C.ui.home.newsEmpty}</p>}
                 {homeNews.map((n) => (
                   <a key={n.id} onClick={go("#/aktualnosci")} href="#/aktualnosci" style={{ textDecoration: "none", display: "block", paddingBottom: 18, borderBottom: "1px solid var(--line)" }}>
                     <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 8 }}>
@@ -170,7 +170,7 @@ function HomePage({ navigate }) {
                   </a>
                 ))}
               </div>
-              <button className="btn-link" style={{ marginTop: 24 }} onClick={() => navigate("#/aktualnosci")}>Wszystkie aktualności <Icon.arrow size={16} /></button>
+              <button className="btn-link" style={{ marginTop: 24 }} onClick={() => navigate("#/aktualnosci")}>{C.ui.common.allNews} <Icon.arrow size={16} /></button>
             </Reveal>
           </div>
         </div>
@@ -221,19 +221,19 @@ function CtaBand({ navigate }) {
           <Ink name="hands" invert w={120} aria-hidden="true"
             style={{ position: "absolute", left: "7%", bottom: "8%", opacity: .5 }} />
           <div style={{ position: "relative" }}>
-            <p className="eyebrow no-rule" style={{ color: "var(--on-ink)", opacity: .7, marginBottom: 22, justifyContent: "center" }}>Zrób pierwszy krok</p>
-            <h2 className="display-l" style={{ color: "var(--on-ink)", marginBottom: 20, maxWidth: "20ch", marginInline: "auto" }}>Nie musisz być gotowy. Musisz tylko przyjść.</h2>
+            <p className="eyebrow no-rule" style={{ color: "var(--on-ink)", opacity: .7, marginBottom: 22, justifyContent: "center" }}>{C.ui.cta.eyebrow}</p>
+            <h2 className="display-l" style={{ color: "var(--on-ink)", marginBottom: 20, maxWidth: "20ch", marginInline: "auto" }}>{C.ui.cta.title}</h2>
             <p style={{ color: "var(--on-ink)", opacity: .82, maxWidth: "52ch", marginInline: "auto", marginBottom: 36 }}>
-              Zapisz się na warsztaty albo po prostu przyjdź na najbliższe spotkanie otwarte. Twoje dane nie są nigdzie zapisywane — trafiają wyłącznie na skrzynkę Stowarzyszenia.
+              {C.ui.cta.body}
             </p>
             <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
-              <button className="btn" onClick={() => navigate("#/zapisy")} style={{ background: "var(--on-ink)", color: "var(--ink)", borderColor: "var(--on-ink)" }}>Zapisz się na warsztaty <Icon.arrow size={18} /></button>
-              <button className="btn btn-ghost" onClick={() => navigate("#/kontakt")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>Skontaktuj się z nami</button>
+              <button className="btn" onClick={() => navigate("#/zapisy")} style={{ background: "var(--on-ink)", color: "var(--ink)", borderColor: "var(--on-ink)" }}>{C.ui.cta.signups} <Icon.arrow size={18} /></button>
+              <button className="btn btn-ghost" onClick={() => navigate("#/kontakt")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>{C.ui.common.contactUs}</button>
             </div>
             <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginTop: 16 }}>
-              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/czlonkostwo")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>Zostań członkiem stowarzyszenia</button>
-              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/skladka")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>Zapłać składkę</button>
-              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/darowizna")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>Przekaż darowiznę</button>
+              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/czlonkostwo")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>{C.ui.cta.member}</button>
+              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/skladka")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>{C.ui.cta.fee}</button>
+              <button className="btn btn-ghost" onClick={() => navigate("#/wsparcie/darowizna")} style={{ color: "var(--on-ink)", borderColor: "color-mix(in srgb, var(--on-ink) 40%, transparent)" }}>{C.ui.cta.donate}</button>
             </div>
           </div>
         </div>

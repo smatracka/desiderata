@@ -4,7 +4,6 @@
    CookieBar, drobne elementy UI.
    ============================================================ */
 const { useState, useEffect, useRef } = React;
-const C = window.CONTENT;
 
 /* ---- ujawnianie przy scrollu ---- */
 function Reveal({ children, className = "", as: Tag = "div", style }) {
@@ -38,17 +37,18 @@ function BrandLogo() {
   return <img src={INK.logo} alt="Desiderata — centrum wsparcia" className="brand-logo-img" draggable="false" />;
 }
 
-const NAV = [
-  { label: "O nas", path: "#/o-nas" },
-  { label: "Strefy wsparcia", dropdown: true },
-  { label: "Harmonogram", path: "#/harmonogram" },
-  { label: "Biblioteczka", path: "#/biblioteczka" },
-  { label: "Aktualności", path: "#/aktualnosci" },
-  { label: "Kontakt", path: "#/kontakt" },
+const navItems = (C) => [
+  { label: C.ui.nav.about, path: "#/o-nas" },
+  { label: C.ui.nav.zones, dropdown: true },
+  { label: C.ui.nav.schedule, path: "#/harmonogram" },
+  { label: C.ui.nav.library, path: "#/biblioteczka" },
+  { label: C.ui.nav.news, path: "#/aktualnosci" },
+  { label: C.ui.nav.contact, path: "#/kontakt" },
 ];
 
 /* ---- HEADER ---- */
 function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, setFontScale }) {
+  const C = window.CONTENT;
   const { user } = useAuth();
   const [dropOpen, setDropOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -76,12 +76,12 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
         </a>
 
         <nav className="nav" aria-label="Główna nawigacja">
-          {NAV.map((item, i) => item.dropdown ? (
+          {navItems(C).map((item, i) => item.dropdown ? (
             <div key={i} ref={dropRef} style={{ position: "relative" }}>
               <a href="#/strefy" onClick={(e) => { e.preventDefault(); setDropOpen(o => !o); }}
                 className={route.startsWith("#/strefa") ? "active" : ""}
                 aria-expanded={dropOpen} aria-haspopup="true">
-                Strefy wsparcia <Icon.arrowDown size={15} sw={1.8} style={{ transform: dropOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
+                {C.ui.nav.zones} <Icon.arrowDown size={15} sw={1.8} style={{ transform: dropOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
               </a>
               {dropOpen && (
                 <div style={{
@@ -128,12 +128,12 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
           </button>
           {user ? (
             <>
-              <a className="btn btn-ghost hide-sm" href="#/konto" onClick={go("#/konto")} style={{ marginLeft: 4 }}>{user.displayName || "Konto"}</a>
-              {user.isAdmin && <a className="nav-admin btn-link hide-sm" href="#/admin" onClick={go("#/admin")}>Panel</a>}
+              <a className="btn btn-ghost hide-sm" href="#/konto" onClick={go("#/konto")} style={{ marginLeft: 4 }}>{user.displayName || C.ui.nav.account}</a>
+              {user.isAdmin && <a className="nav-admin btn-link hide-sm" href="#/admin" onClick={go("#/admin")}>{C.ui.nav.panel}</a>}
               <button className="tool-btn" title="Wyloguj" onClick={() => window.DAuth.logout()}><Icon.close size={18} /></button>
             </>
           ) : (
-            <a className="btn hide-sm" href="#/logowanie" onClick={go("#/logowanie")} style={{ marginLeft: 4 }}>Zaloguj się</a>
+            <a className="btn hide-sm" href="#/logowanie" onClick={go("#/logowanie")} style={{ marginLeft: 4 }}>{C.ui.nav.login}</a>
           )}
           <button className="tool-btn menu-btn" onClick={() => setMobile(true)} aria-label="Otwórz menu">
             <Icon.menu size={20} />
@@ -153,14 +153,14 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
             <span className="brand-name">Desiderata</span>
             <button className="tool-btn" onClick={() => setMobile(false)} aria-label="Zamknij menu"><Icon.close size={20} /></button>
           </div>
-          <a onClick={go("#/")}>Strona główna</a>
-          <a onClick={go("#/o-nas")}>O nas</a>
+          <a onClick={go("#/")}>{C.ui.nav.home}</a>
+          <a onClick={go("#/o-nas")}>{C.ui.nav.about}</a>
           {C.zones.map(z => <a key={z.id} onClick={go(`#/strefa/${z.id}`)}>{z.name}</a>)}
-          <a onClick={go("#/harmonogram")}>Harmonogram</a>
-          <a onClick={go("#/biblioteczka")}>Biblioteczka</a>
-          <a onClick={go("#/aktualnosci")}>Aktualności</a>
-          <a onClick={go("#/kontakt")}>Kontakt</a>
-          <a onClick={go("#/zapisy")} style={{ color: "var(--ink)" }}>Zapisz się na warsztaty →</a>
+          <a onClick={go("#/harmonogram")}>{C.ui.nav.schedule}</a>
+          <a onClick={go("#/biblioteczka")}>{C.ui.nav.library}</a>
+          <a onClick={go("#/aktualnosci")}>{C.ui.nav.news}</a>
+          <a onClick={go("#/kontakt")}>{C.ui.nav.contact}</a>
+          <a onClick={go("#/zapisy")} style={{ color: "var(--ink)" }}>{C.ui.nav.signups} →</a>
           <div style={{ display: "flex", gap: 10, marginTop: 24 }}>
             <div className="lang-toggle"><button className={lang === "pl" ? "active" : ""} onClick={() => setLang("pl")}>PL</button><button className={lang === "ua" ? "active" : ""} onClick={() => setLang("ua")}>UA</button></div>
             <button className="tool-btn" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Icon.sun size={19} /> : <Icon.moon size={19} />}</button>
@@ -173,11 +173,12 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
 
 /* ---- belka logotypów NOWEFIO / NIW ---- */
 function LogoBar() {
+  const C = window.CONTENT;
   return (
     <div className="logos-bar">
       <div className="wrap">
         <p className="muted" style={{ fontSize: 13, marginBottom: 16, textAlign: "center" }}>
-          Projekt „{C.org.project}” dofinansowany ze środków {C.org.fund}.
+          {C.ui.footer.fundedBy(C.org.project, C.org.fund)}
         </p>
         <img src="img/belka-kolor.png" className="belka-img belka-jasna" draggable="false"
           alt="Logotypy: Komitet do spraw Pożytku Publicznego, Narodowy Instytut Wolności — Centrum Rozwoju Społeczeństwa Obywatelskiego, Rządowy Program NOWEFIO na lata 2021–2030, Kierunek NOWE FIO, OCWIP. Sfinansowano ze środków Narodowego Instytutu Wolności w ramach Rządowego Programu NOWEFIO na lata 2021–2030." />
@@ -189,6 +190,7 @@ function LogoBar() {
 
 /* ---- FOOTER ---- */
 function Footer({ navigate }) {
+  const C = window.CONTENT;
   const go = (p) => (e) => { e.preventDefault(); navigate(p); };
   return (
     <footer className="site-footer">
@@ -199,7 +201,7 @@ function Footer({ navigate }) {
               <img src={INK.logo} alt="Desiderata — centrum wsparcia" className="footer-logo-img" draggable="false" />
             </div>
             <p className="muted" style={{ fontSize: 15, maxWidth: "34ch", lineHeight: 1.6 }}>
-              {C.org.full}. Wspólnota trzeźwości, wsparcia i wzajemnego szacunku.
+              {C.org.full}. {C.ui.footer.blurb}
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 20, fontSize: 14, color: "var(--ink-2)" }}>
               <span style={{ display: "flex", gap: 9, alignItems: "center" }}><Icon.pin size={17} /> {C.org.addr}</span>
@@ -207,22 +209,22 @@ function Footer({ navigate }) {
             </div>
           </div>
           <div className="footer-col">
-            <h4>Strefy wsparcia</h4>
+            <h4>{C.ui.footer.zonesTitle}</h4>
             <div className="footer-links">
               {C.zones.map(z => <a key={z.id} onClick={go(`#/strefa/${z.id}`)}>{z.name}</a>)}
-              <a onClick={go("#/zapisy")}>Zapisy na warsztaty</a>
+              <a onClick={go("#/zapisy")}>{C.ui.footer.signups}</a>
             </div>
           </div>
           <div className="footer-col">
-            <h4>Klub</h4>
+            <h4>{C.ui.footer.clubTitle}</h4>
             <div className="footer-links">
-              <a onClick={go("#/o-nas")}>O nas</a>
-              <a onClick={go("#/harmonogram")}>Harmonogram mityngów</a>
-              <a onClick={go("#/biblioteczka")}>Biblioteczka</a>
-              <a onClick={go("#/aktualnosci")}>Aktualności</a>
-              <a onClick={go("#/kontakt")}>Kontakt</a>
-              <a onClick={go("#/wsparcie")}>Wesprzyj nas</a>
-              <a onClick={go("#/prywatnosc")}>Polityka prywatności</a>
+              <a onClick={go("#/o-nas")}>{C.ui.nav.about}</a>
+              <a onClick={go("#/harmonogram")}>{C.ui.nav.schedule}</a>
+              <a onClick={go("#/biblioteczka")}>{C.ui.nav.library}</a>
+              <a onClick={go("#/aktualnosci")}>{C.ui.nav.news}</a>
+              <a onClick={go("#/kontakt")}>{C.ui.nav.contact}</a>
+              <a onClick={go("#/wsparcie")}>{C.ui.nav.support}</a>
+              <a onClick={go("#/prywatnosc")}>{C.ui.footer.privacy}</a>
             </div>
           </div>
         </div>
@@ -240,6 +242,7 @@ function Footer({ navigate }) {
 
 /* ---- pasek cookies ---- */
 function CookieBar() {
+  const C = window.CONTENT;
   const [show, setShow] = useState(() => {
     try { return localStorage.getItem("desiderata_cookies") !== "1"; } catch (e) { return true; }
   });
@@ -247,10 +250,10 @@ function CookieBar() {
   const accept = () => { try { localStorage.setItem("desiderata_cookies", "1"); } catch (e) {} setShow(false); };
   return (
     <div className="cookie-bar" role="dialog" aria-label="Informacja o plikach cookies">
-      <p>Używamy wyłącznie niezbędnych plików cookies, aby strona działała poprawnie. Nie śledzimy Cię i nie zbieramy danych wrażliwych. <a onClick={(e) => { e.preventDefault(); window.navigate && window.navigate("#/prywatnosc"); }} href="#/prywatnosc" style={{ borderBottom: "1px solid var(--line-2)", textDecoration: "none", cursor: "pointer" }}>Polityka prywatności</a></p>
+      <p>{C.ui.cookie.text} <a onClick={(e) => { e.preventDefault(); window.navigate && window.navigate("#/prywatnosc"); }} href="#/prywatnosc" style={{ borderBottom: "1px solid var(--line-2)", textDecoration: "none", cursor: "pointer" }}>{C.ui.cookie.privacy}</a></p>
       <div className="cb-actions">
-        <button className="btn-ghost btn" onClick={accept} style={{ padding: "10px 16px" }}>Tylko niezbędne</button>
-        <button className="btn" onClick={accept} style={{ padding: "10px 16px" }}>Rozumiem</button>
+        <button className="btn-ghost btn" onClick={accept} style={{ padding: "10px 16px" }}>{C.ui.cookie.onlyNecessary}</button>
+        <button className="btn" onClick={accept} style={{ padding: "10px 16px" }}>{C.ui.cookie.ok}</button>
       </div>
     </div>
   );

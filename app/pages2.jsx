@@ -9,7 +9,7 @@ function PageHero({ eyebrow, title, lead, navigate, crumb }) {
       <div className="wrap">
         {crumb && (
           <nav className="breadcrumb" style={{ marginBottom: 28 }} aria-label="Ścieżka">
-            <a onClick={() => navigate("#/")}>Start</a><span>/</span><span>{crumb}</span>
+            <a onClick={() => navigate("#/")}>{window.CONTENT.ui.nav.start}</a><span>/</span><span>{crumb}</span>
           </nav>
         )}
         <p className="eyebrow" style={{ marginBottom: 22 }}>{eyebrow}</p>
@@ -34,7 +34,7 @@ function ZonePage({ zoneId, navigate }) {
       <section className="section-sm zone-hero" style={{ paddingTop: 48 }}>
         <div className="wrap">
           <nav className="breadcrumb" style={{ marginBottom: 28 }}>
-            <a onClick={() => navigate("#/")}>Start</a><span>/</span><a onClick={() => navigate("#/strefy")}>Strefy wsparcia</a><span>/</span><span>{z.name}</span>
+            <a onClick={() => navigate("#/")}>{C.ui.nav.start}</a><span>/</span><a onClick={() => navigate("#/strefy")}>{C.ui.nav.zones}</a><span>/</span><span>{z.name}</span>
           </nav>
           <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 56, alignItems: "center" }} className="grid-2">
             <div>
@@ -52,7 +52,7 @@ function ZonePage({ zoneId, navigate }) {
         <div className="wrap">
           <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 64 }} className="grid-2">
             <div>
-              <h2 className="display-m" style={{ marginBottom: 24 }}>Czego możesz się spodziewać</h2>
+              <h2 className="display-m" style={{ marginBottom: 24 }}>{C.ui.zone.expect}</h2>
               <p className="lead dropcap" style={{ marginBottom: 36, fontSize: "1.12rem" }}>{z.intro}</p>
               <ul className="tick-list">
                 {z.offer.map((o, i) => <li key={i}><Icon.check size={20} /> {o}</li>)}
@@ -60,14 +60,14 @@ function ZonePage({ zoneId, navigate }) {
             </div>
             <aside>
               <div className="card" style={{ marginBottom: 24 }}>
-                <h3 className="display-m" style={{ fontSize: "1.25rem", marginBottom: 18 }}>Spotkania tej strefy</h3>
+                <h3 className="display-m" style={{ fontSize: "1.25rem", marginBottom: 18 }}>{C.ui.zone.meetings}</h3>
                 {meetings.length ? meetings.map((m, i) => (
                   <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "12px 0", borderBottom: i < meetings.length - 1 ? "1px solid var(--line)" : "none" }}>
                     <span><span style={{ fontWeight: 600, display: "block" }}>{m.day}</span><span className="muted" style={{ fontSize: 13 }}>{m.room}</span></span>
                     <span className="time">{m.time}</span>
                   </div>
-                )) : <p className="muted">Sprawdź pełny harmonogram.</p>}
-                <button className="btn-link" style={{ marginTop: 18 }} onClick={() => navigate("#/harmonogram")}>Pełny harmonogram <Icon.arrow size={16} /></button>
+                )) : <p className="muted">{C.ui.zone.checkSchedule}</p>}
+                <button className="btn-link" style={{ marginTop: 18 }} onClick={() => navigate("#/harmonogram")}>{C.ui.zone.fullSchedule} <Icon.arrow size={16} /></button>
               </div>
               <blockquote style={{ borderLeft: "2px solid var(--ink)", paddingLeft: 24, margin: 0 }}>
                 <p className="poem" style={{ fontSize: "1.4rem" }}>„{z.quote}”</p>
@@ -93,8 +93,8 @@ function ZonePage({ zoneId, navigate }) {
             })}
             <a className="card hoverable" onClick={() => navigate("#/zapisy")} style={{ cursor: "pointer", background: "var(--ink)", color: "var(--on-ink)" }}>
               <Icon.arrow className="card-icon" size={36} style={{ color: "var(--on-ink)" }} />
-              <h3 className="display-m" style={{ fontSize: "1.3rem", marginBottom: 8, color: "var(--on-ink)" }}>Zapisz się na warsztaty</h3>
-              <p style={{ fontSize: 14, opacity: .8 }}>Bezpiecznie i bez zbędnych formalności.</p>
+              <h3 className="display-m" style={{ fontSize: "1.3rem", marginBottom: 8, color: "var(--on-ink)" }}>{C.ui.zone.signups}</h3>
+              <p style={{ fontSize: 14, opacity: .8 }}>{C.ui.zone.signupsSub}</p>
             </a>
           </div>
         </div>
@@ -108,7 +108,7 @@ function AboutPage({ navigate }) {
   const C = window.CONTENT;
   return (
     <main id="main" className="page">
-      <PageHero eyebrow="O nas" crumb="O nas" navigate={navigate}
+      <PageHero eyebrow={C.ui.about.eyebrow} crumb={C.ui.about.crumb} navigate={navigate}
         title={C.intro.title}
         lead={C.intro.body} />
       <section className="section">
@@ -117,32 +117,32 @@ function AboutPage({ navigate }) {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "clamp(16px,4vw,52px)", flexWrap: "wrap", padding: "12px 0 12px" }}>
             <figure style={{ margin: 0, textAlign: "center" }}>
               <Ink name="scribbleDense" className="ink-auto" w={120} aria-hidden="true" style={{ margin: "0 auto" }} />
-              <figcaption className="muted" style={{ fontSize: 13, marginTop: 12, letterSpacing: "0.1em", textTransform: "uppercase" }}>Chaos</figcaption>
+              <figcaption className="muted" style={{ fontSize: 13, marginTop: 12, letterSpacing: "0.1em", textTransform: "uppercase" }}>{C.ui.about.chaos}</figcaption>
             </figure>
             <Icon.arrow size={28} className="muted" style={{ color: "var(--ink-3)" }} />
             <figure style={{ margin: 0, textAlign: "center" }}>
               <Ink name="scribbleSwirl" className="ink-auto" w={120} aria-hidden="true" style={{ margin: "0 auto" }} />
-              <figcaption className="muted" style={{ fontSize: 13, marginTop: 12, letterSpacing: "0.1em", textTransform: "uppercase" }}>Praca</figcaption>
+              <figcaption className="muted" style={{ fontSize: 13, marginTop: 12, letterSpacing: "0.1em", textTransform: "uppercase" }}>{C.ui.about.work}</figcaption>
             </figure>
             <Icon.arrow size={28} style={{ color: "var(--ink-3)" }} />
             <figure style={{ margin: 0, textAlign: "center" }}>
               <Ink name="circleClean" className="ink-auto" w={120} aria-hidden="true" style={{ margin: "0 auto" }} />
-              <figcaption className="muted" style={{ fontSize: 13, marginTop: 12, letterSpacing: "0.1em", textTransform: "uppercase" }}>Spokój</figcaption>
+              <figcaption className="muted" style={{ fontSize: 13, marginTop: 12, letterSpacing: "0.1em", textTransform: "uppercase" }}>{C.ui.about.calm}</figcaption>
             </figure>
           </div>
           <p className="muted" style={{ textAlign: "center", maxWidth: "44ch", margin: "20px auto 64px", fontStyle: "italic", fontFamily: "var(--font-display)", fontSize: "1.15rem" }}>
-            Zdrowienie to droga od splątania do spokoju. Nie idziemy nią sami.
+            {C.ui.about.path}
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, marginTop: 0 }} className="grid-2">
             <div>
-              <h2 className="display-m" style={{ marginBottom: 20 }}>Nasza misja</h2>
-              <p className="ink2 dropcap" style={{ marginBottom: 20 }}>Stowarzyszenie Pomocy i Integracji Społecznej „Desiderata” prowadzi w Ozimku Klub Abstynenta — miejsce otwarte dla każdego, kto chce żyć w trzeźwości i wspierać w niej innych. Działamy lokalnie, blisko ludzi, bez wielkich słów.</p>
-              <p className="ink2">Wierzymy, że zdrowienie dzieje się we wspólnocie. Dlatego tworzymy przestrzeń wolną od oceniania, w której doświadczenie jednej osoby staje się nadzieją dla drugiej.</p>
+              <h2 className="display-m" style={{ marginBottom: 20 }}>{C.ui.about.missionTitle}</h2>
+              <p className="ink2 dropcap" style={{ marginBottom: 20 }}>{C.ui.about.mission1}</p>
+              <p className="ink2">{C.ui.about.mission2}</p>
             </div>
             <div>
-              <h2 className="display-m" style={{ marginBottom: 20 }}>Projekt Desiderata 2.0</h2>
-              <p className="ink2" style={{ marginBottom: 20 }}>„{C.org.project}” to inicjatywa, dzięki której budujemy cyfrowe fundamenty naszej wspólnoty: nową stronę, biblioteczkę i narzędzia rekrutacji na warsztaty.</p>
-              <p className="ink2" style={{ marginBottom: 24 }}>Projekt jest dofinansowany ze środków {C.org.fund}.</p>
+              <h2 className="display-m" style={{ marginBottom: 20 }}>{C.ui.about.projectTitle}</h2>
+              <p className="ink2" style={{ marginBottom: 20 }}>{C.ui.about.project1(C.org.project)}</p>
+              <p className="ink2" style={{ marginBottom: 24 }}>{C.ui.about.project2(C.org.fund)}</p>
               <div className="stats">
                 {C.stats.map((s, i) => <div className="stat" key={i}><div className="num">{s.num}</div><div className="lbl">{s.lbl}</div></div>)}
               </div>
@@ -161,8 +161,8 @@ function SchedulePage({ navigate }) {
   const M = C.meeting;
   return (
     <main id="main" className="page">
-      <PageHero eyebrow="Spotkania" crumb="Harmonogram" navigate={navigate}
-        title="Spotykamy się w każdy piątek."
+      <PageHero eyebrow={C.ui.schedulePage.eyebrow} crumb={C.ui.schedulePage.crumb} navigate={navigate}
+        title={C.ui.schedulePage.title}
         lead={C.statsNote} />
       <section className="section">
         <div className="wrap wrap-narrow">
@@ -177,7 +177,7 @@ function SchedulePage({ navigate }) {
             <h2 className="display-m" style={{ fontSize: "1.3rem", marginBottom: 10 }}>{C.intro.title}</h2>
             <p className="ink2" style={{ marginBottom: 10 }}>{C.intro.body}</p>
             <p className="ink2">{C.intro.appeal}</p>
-            <button className="btn-link" style={{ marginTop: 14 }} onClick={() => navigate("#/kontakt")}>Skontaktuj się z nami <Icon.arrow size={15} /></button>
+            <button className="btn-link" style={{ marginTop: 14 }} onClick={() => navigate("#/kontakt")}>{C.ui.common.contactUs} <Icon.arrow size={15} /></button>
           </div>
         </div>
       </section>
@@ -188,6 +188,7 @@ function SchedulePage({ navigate }) {
 
 /* ---------------- BIBLIOTECZKA ---------------- */
 function LibraryPage({ navigate }) {
+  const C = window.CONTENT;
   const { user } = useAuth();
   const [books, setBooks] = React.useState([]); const [mine, setMine] = React.useState([]); const [msg, setMsg] = React.useState("");
   const [q, setQ] = React.useState("");
@@ -195,26 +196,26 @@ function LibraryPage({ navigate }) {
   const reservedByMe = (id) => mine.some((r) => r.bookId === id && r.status !== "returned");
   const onReserve = async (id) => {
     if (!user) return navigate("#/logowanie");
-    if (!user.emailVerified) return setMsg("Najpierw zweryfikuj e-mail.");
+    if (!user.emailVerified) return setMsg(C.ui.libraryPage.verifyFirst);
     await window.DData.reserveBook(id); window.DData.myReservations().then(setMine);
   };
   const shown = books.filter((b) => (b.title + b.author).toLowerCase().includes(q.toLowerCase()));
   return (
     <main id="main" className="page">
-      <PageHero eyebrow="Wirtualna biblioteczka" crumb="Biblioteczka" navigate={navigate} title="Literatura, która pomaga zrozumieć." lead="Sprawdź dostępność i zarezerwuj książkę online. Odbiór i zwrot potwierdza klub." />
+      <PageHero eyebrow={C.ui.libraryPage.eyebrow} crumb={C.ui.libraryPage.crumb} navigate={navigate} title={C.ui.libraryPage.title} lead={C.ui.libraryPage.lead} />
       <section className="section"><div className="wrap">
         {msg && <p className="err-msg" style={{ marginBottom: 16 }}>{msg}</p>}
-        <div className="field" style={{ maxWidth: 360, marginBottom: 24 }}><input placeholder="Szukaj…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+        <div className="field" style={{ maxWidth: 360, marginBottom: 24 }}><input placeholder={C.ui.libraryPage.search} value={q} onChange={(e) => setQ(e.target.value)} /></div>
         <div className="grid-3">
           {shown.map((b) => (
             <article className="card" key={b.id} style={{ display: "flex", flexDirection: "column" }}>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem", marginBottom: 6 }}>{b.title}</h3>
               <p className="muted" style={{ marginBottom: 16, flex: 1 }}>{b.author}</p>
               {reservedByMe(b.id)
-                ? <span className="badge available"><span className="chip-dot"></span>Zarezerwowana przez Ciebie</span>
+                ? <span className="badge available"><span className="chip-dot"></span>{C.ui.libraryPage.reservedByYou}</span>
                 : b.status === "available"
-                  ? <button className="btn" onClick={() => onReserve(b.id)}>{user ? "Zarezerwuj" : "Zaloguj się, by zarezerwować"}</button>
-                  : <span className="badge borrowed"><span className="chip-dot"></span>Niedostępna</span>}
+                  ? <button className="btn" onClick={() => onReserve(b.id)}>{user ? C.ui.libraryPage.reserve : C.ui.libraryPage.loginToReserve}</button>
+                  : <span className="badge borrowed"><span className="chip-dot"></span>{C.ui.libraryPage.unavailable}</span>}
             </article>
           ))}
         </div>
@@ -232,22 +233,23 @@ function fmtNewsDate(iso, lang) {
 }
 
 function NewsPage({ navigate }) {
+  const C = window.CONTENT;
   const [news, setNews] = React.useState(null);
   React.useEffect(() => { window.DData.listNews().then(setNews).catch(() => setNews([])); }, []);
   const first = news && news[0];
   return (
     <main id="main" className="page">
-      <PageHero eyebrow="Aktualności" crumb="Aktualności" navigate={navigate}
-        title="Co dzieje się w klubie."
-        lead="Relacje z warsztatów, wydarzenia, komunikaty zarządu i zdjęcia z naszych spotkań." />
+      <PageHero eyebrow={C.ui.newsPage.eyebrow} crumb={C.ui.newsPage.crumb} navigate={navigate}
+        title={C.ui.newsPage.title}
+        lead={C.ui.newsPage.lead} />
       <section className="section">
         <div className="wrap">
-          {news === null && <p className="muted">Ładowanie…</p>}
-          {news && news.length === 0 && <p className="muted">Nie ma jeszcze żadnych aktualności.</p>}
+          {news === null && <p className="muted">{C.ui.common.loading}</p>}
+          {news && news.length === 0 && <p className="muted">{C.ui.newsPage.empty}</p>}
           {first && (
             <Reveal>
               <article className="card" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, padding: 0, overflow: "hidden", marginBottom: 48 }}>
-                <Placeholder ratio="16/10" label="Zdjęcie z warsztatu" motif="person" style={{ borderRadius: 0, border: "none" }} />
+                <Placeholder ratio="16/10" label={C.ui.ph.workshopPhoto} motif="person" style={{ borderRadius: 0, border: "none" }} />
                 <div style={{ padding: "clamp(28px,4vw,48px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
                     <span className="chip" style={{ padding: "4px 11px", fontSize: 12 }}>{first.tag}</span>
@@ -264,7 +266,7 @@ function NewsPage({ navigate }) {
               {news.slice(1).map((n, i) => (
                 <Reveal key={n.id} style={{ transitionDelay: `${i * 0.06}s` }}>
                   <article className="card" style={{ display: "flex", flexDirection: "column", height: "100%", padding: 0, overflow: "hidden" }}>
-                    <Placeholder ratio="16/10" label="Zdjęcie" motif={i % 2 ? "star" : "grass"} style={{ borderRadius: 0, border: "none", borderBottom: "1px solid var(--line)" }} />
+                    <Placeholder ratio="16/10" label={C.ui.ph.photo} motif={i % 2 ? "star" : "grass"} style={{ borderRadius: 0, border: "none", borderBottom: "1px solid var(--line)" }} />
                     <div style={{ padding: 28, display: "flex", flexDirection: "column", flex: 1 }}>
                       <span style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 14 }}>
                         <span className="chip" style={{ padding: "3px 10px", fontSize: 12 }}>{n.tag}</span>

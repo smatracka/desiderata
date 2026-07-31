@@ -27,6 +27,9 @@ function App() {
   const [fontScale, setFontScaleState] = uSM(() => parseFloat(persistGet("desiderata_fs", "1")) || 1);
   const pendingScroll = uRM(null);
 
+  // treść musi być przełączona przed renderem dzieci (czytają window.CONTENT)
+  window.setContentLang(lang);
+
   // theme tweak mirrors header dark toggle
   uEM(() => { if (t.dark && theme !== "dark") setThemeState("dark"); if (!t.dark && theme === "dark") setThemeState("light"); /* eslint-disable-next-line */ }, [t.dark]);
 
@@ -104,7 +107,7 @@ function App() {
 
   return (
     <React.Fragment>
-      <a href="#main" className="skip-link">Przejdź do treści</a>
+      <a href="#main" className="skip-link">{window.CONTENT.ui.nav.skip}</a>
       <Header route={route} navigate={navigate} lang={lang} setLang={setLangP}
         theme={theme} setTheme={setTheme} fontScale={fontScale} setFontScale={setFontScale} />
       {page}
