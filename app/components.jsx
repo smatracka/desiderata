@@ -171,7 +171,7 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
   );
 }
 
-/* ---- pasek logotypów NOWEFIO / NIW ---- */
+/* ---- belka logotypów NOWEFIO / NIW ---- */
 function LogoBar() {
   return (
     <div className="logos-bar">
@@ -179,21 +179,9 @@ function LogoBar() {
         <p className="muted" style={{ fontSize: 13, marginBottom: 16, textAlign: "center" }}>
           Projekt „{C.org.project}” dofinansowany ze środków {C.org.fund}.
         </p>
-        <div className="logos-row">
-          {[
-            { t: "NOWEFIO", s: "Fundusz Inicjatyw Obywatelskich" },
-            { t: "Narodowy Instytut Wolności", s: "Centrum Rozwoju Społeczeństwa Obywatelskiego" },
-            { t: "Komitet do spraw Pożytku Publicznego", s: "" },
-            { t: "Logo Stowarzyszenia", s: "Desiderata" },
-          ].map((l, i) => (
-            <div className="logo-slot" key={i} title="Miejsce na oficjalny logotyp (dostarcza Zamawiający)">
-              <span style={{ textAlign: "center" }}>
-                <span className="ls-title" style={{ display: "block" }}>{l.t}</span>
-                {l.s && <span className="ls-sub">{l.s}</span>}
-              </span>
-            </div>
-          ))}
-        </div>
+        <img src="img/belka-kolor.png" className="belka-img belka-jasna" draggable="false"
+          alt="Logotypy: Komitet do spraw Pożytku Publicznego, Narodowy Instytut Wolności — Centrum Rozwoju Społeczeństwa Obywatelskiego, Rządowy Program NOWEFIO na lata 2021–2030, Kierunek NOWE FIO, OCWIP. Sfinansowano ze środków Narodowego Instytutu Wolności w ramach Rządowego Programu NOWEFIO na lata 2021–2030." />
+        <img src="img/belka-biala.png" className="belka-img belka-ciemna" draggable="false" alt="" aria-hidden="true" />
       </div>
     </div>
   );

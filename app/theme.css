@@ -250,17 +250,12 @@ p { margin: 0; }
 .footer-links a { text-decoration: none; color: var(--ink-2); font-size: 15px; cursor: pointer; width: fit-content; border-bottom: 1px solid transparent; transition: all .15s; }
 .footer-links a:hover { color: var(--ink); border-color: var(--line-2); }
 
-/* NOWEFIO logos bar */
+/* NOWEFIO — belka logotypów */
 .logos-bar { border-top: 1px solid var(--line); padding-block: 28px; }
-.logos-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-.logo-slot {
-  height: 56px; min-width: 140px; flex: 1 1 0;
-  border: 1px dashed var(--line-2); border-radius: var(--radius);
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 8px 16px; color: var(--ink-3); background: var(--surface);
-}
-.logo-slot .ls-title { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-2); line-height: 1.2; }
-.logo-slot .ls-sub { font-size: 10px; color: var(--ink-3); }
+.belka-img { display: block; width: min(100%, 1040px); margin: 0 auto; height: auto; }
+.belka-ciemna { display: none; }
+[data-theme="dark"] .belka-jasna { display: none; }
+[data-theme="dark"] .belka-ciemna { display: block; }
 .footer-legal { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
 
 /* ---------- cards ---------- */
