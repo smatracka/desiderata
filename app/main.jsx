@@ -41,12 +41,13 @@ function App() {
   uEM(() => {
     const el = document.documentElement;
     el.setAttribute("data-theme", theme);
+    el.setAttribute("lang", lang === "ua" ? "uk" : "pl");
     el.setAttribute("data-direction", t.direction);
     el.style.setProperty("--font-scale", String(fontScale));
     el.style.setProperty("--font-display", t.headingFont === "Spectral" ? "'Spectral', Georgia, serif" : "'Newsreader', Georgia, serif");
     const gap = t.density === "compact" ? 84 : t.density === "comfy" ? 144 : 120;
     // density only nudges; directions still override via their own rules where set
-  }, [theme, t.direction, t.headingFont, t.density, fontScale]);
+  }, [theme, lang, t.direction, t.headingFont, t.density, fontScale]);
 
   // density via class
   uEM(() => { document.documentElement.setAttribute("data-density", t.density); }, [t.density]);
@@ -90,7 +91,7 @@ function App() {
   } else if (route === "#/o-nas") page = <AboutPage navigate={navigate} />;
   else if (route === "#/harmonogram") page = <SchedulePage navigate={navigate} />;
   else if (route === "#/biblioteczka") page = <LibraryPage navigate={navigate} />;
-  else if (route === "#/aktualnosci") page = <NewsPage navigate={navigate} />;
+  else if (route === "#/aktualnosci") page = <NewsPage navigate={navigate} lang={lang} />;
   else if (route === "#/zapisy") page = <EventsPage navigate={navigate} />;
   else if (route.startsWith("#/wsparcie")) {
     const anchor = route.split("/")[2];
@@ -103,7 +104,7 @@ function App() {
   else if (route === "#/reset-hasla") page = <ResetPage navigate={navigate} />;
   else if (route === "#/konto") page = <AccountPage navigate={navigate} />;
   else if (route === "#/admin") page = <AdminPage navigate={navigate} />;
-  else page = <HomePage navigate={navigate} />;
+  else page = <HomePage navigate={navigate} lang={lang} />;
 
   return (
     <React.Fragment>

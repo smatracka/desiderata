@@ -232,10 +232,11 @@ function fmtNewsDate(iso, lang) {
   return d.toLocaleDateString(lang === "ua" ? "uk-UA" : "pl-PL", { day: "numeric", month: "long", year: "numeric" });
 }
 
-function NewsPage({ navigate }) {
+function NewsPage({ navigate, lang }) {
   const C = window.CONTENT;
   const [news, setNews] = React.useState(null);
   React.useEffect(() => { window.DData.listNews().then(setNews).catch(() => setNews([])); }, []);
+  const tr = (n, field) => (lang === "ua" && n[`${field}Ua`]) || n[field];
   const first = news && news[0];
   return (
     <main id="main" className="page">
@@ -253,10 +254,10 @@ function NewsPage({ navigate }) {
                 <div style={{ padding: "clamp(28px,4vw,48px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
                     <span className="chip" style={{ padding: "4px 11px", fontSize: 12 }}>{first.tag}</span>
-                    <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(first.date)}</span>
+                    <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(first.date, lang)}</span>
                   </span>
-                  <h2 className="display-m" style={{ marginBottom: 16 }}>{first.title}</h2>
-                  <p className="ink2">{first.excerpt}</p>
+                  <h2 className="display-m" style={{ marginBottom: 16 }}>{tr(first, "title")}</h2>
+                  <p className="ink2">{tr(first, "excerpt")}</p>
                 </div>
               </article>
             </Reveal>
@@ -270,10 +271,10 @@ function NewsPage({ navigate }) {
                     <div style={{ padding: 28, display: "flex", flexDirection: "column", flex: 1 }}>
                       <span style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 14 }}>
                         <span className="chip" style={{ padding: "3px 10px", fontSize: 12 }}>{n.tag}</span>
-                        <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(n.date)}</span>
+                        <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(n.date, lang)}</span>
                       </span>
-                      <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", marginBottom: 12, lineHeight: 1.2 }}>{n.title}</h3>
-                      <p className="muted" style={{ fontSize: 14.5, flex: 1 }}>{n.excerpt}</p>
+                      <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", marginBottom: 12, lineHeight: 1.2 }}>{tr(n, "title")}</h3>
+                      <p className="muted" style={{ fontSize: 14.5, flex: 1 }}>{tr(n, "excerpt")}</p>
                     </div>
                   </article>
                 </Reveal>

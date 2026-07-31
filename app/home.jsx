@@ -1,9 +1,10 @@
 /* ============================================================
    Desiderata — Strona główna (one-page, główna oś informacyjna)
    ============================================================ */
-function HomePage({ navigate }) {
+function HomePage({ navigate, lang }) {
   const C = window.CONTENT;
   const go = (p) => (e) => { e.preventDefault(); navigate(p); };
+  const trNews = (n, field) => (lang === "ua" && n[`${field}Ua`]) || n[field];
   const [homeNews, setHomeNews] = React.useState([]);
   const [homeBooks, setHomeBooks] = React.useState([]);
   React.useEffect(() => {
@@ -164,9 +165,9 @@ function HomePage({ navigate }) {
                   <a key={n.id} onClick={go("#/aktualnosci")} href="#/aktualnosci" style={{ textDecoration: "none", display: "block", paddingBottom: 18, borderBottom: "1px solid var(--line)" }}>
                     <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 8 }}>
                       <span className="chip" style={{ padding: "3px 10px", fontSize: 12 }}>{n.tag}</span>
-                      <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(n.date)}</span>
+                      <span className="muted" style={{ fontSize: 13 }}>{fmtNewsDate(n.date, lang)}</span>
                     </span>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: 20, display: "block", color: "var(--ink)" }}>{n.title}</span>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: 20, display: "block", color: "var(--ink)" }}>{trNews(n, "title")}</span>
                   </a>
                 ))}
               </div>

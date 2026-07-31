@@ -141,12 +141,6 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
         </div>
       </div>
 
-      {lang === "ua" && (
-        <div style={{ background: "var(--bg-2)", borderBottom: "1px solid var(--line)", textAlign: "center", fontSize: 14, padding: "9px 16px", color: "var(--ink-2)" }}>
-          🇺🇦 Переклад українською готується. Тексти надає Замовник. · <span className="muted">(Wersja ukraińska w przygotowaniu — treść dostarcza Zamawiający.)</span>
-        </div>
-      )}
-
       {mobile && (
         <div className="mobile-menu">
           <div className="mm-top">
