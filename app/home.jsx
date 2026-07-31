@@ -53,11 +53,12 @@ function HomePage({ navigate }) {
             <Reveal>
               <p className="eyebrow" style={{ marginBottom: 22 }}>{C.intro.eyebrow}</p>
               <h2 className="display-l" style={{ marginBottom: 24 }}>{C.intro.title}</h2>
-              <p className="lead" style={{ marginBottom: 28, fontSize: "1.12rem" }}>{C.intro.body}</p>
-              <ul className="tick-list" style={{ marginBottom: 32 }}>
-                {C.intro.points.map((p, i) => <li key={i}><Icon.check size={20} /> {p}</li>)}
-              </ul>
-              <button className="btn-link" onClick={() => navigate("#/o-nas")}>Poznaj naszą historię <Icon.arrow size={16} /></button>
+              <p className="lead" style={{ marginBottom: 20, fontSize: "1.12rem" }}>{C.intro.body}</p>
+              <p className="ink2" style={{ marginBottom: 32 }}>{C.intro.appeal}</p>
+              <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
+                <button className="btn" onClick={() => navigate("#/kontakt")}>Skontaktuj się z nami <Icon.arrow size={18} /></button>
+                <button className="btn-link" onClick={() => navigate("#/o-nas")}>Poznaj naszą historię <Icon.arrow size={16} /></button>
+              </div>
             </Reveal>
           </div>
         </div>
@@ -74,6 +75,7 @@ function HomePage({ navigate }) {
               </div>
             ))}
           </div>
+          <p className="muted" style={{ textAlign: "center", marginTop: 20, fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "1.05rem" }}>{C.statsNote}</p>
         </div>
       </section>
 
@@ -109,17 +111,17 @@ function HomePage({ navigate }) {
         <div className="wrap">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, marginBottom: 40, flexWrap: "wrap" }}>
             <div>
-              <p className="eyebrow" style={{ marginBottom: 18 }}>W tym tygodniu</p>
-              <h2 className="display-l">Najbliższe spotkania.</h2>
+              <p className="eyebrow" style={{ marginBottom: 18 }}>Spotkania</p>
+              <h2 className="display-l">Najbliższe spotkanie.</h2>
             </div>
-            <button className="btn btn-ghost" onClick={() => navigate("#/harmonogram")}>Pełny harmonogram <Icon.calendar size={17} /></button>
+            <button className="btn btn-ghost" onClick={() => navigate("#/harmonogram")}>Szczegóły spotkań <Icon.calendar size={17} /></button>
           </div>
           <div className="card" style={{ padding: 0, overflow: "hidden" }}>
             {C.schedule.slice(0, 4).map((s, i) => (
               <div key={i} style={{ display: "grid", gridTemplateColumns: "140px 90px 1fr auto", gap: 20, alignItems: "center", padding: "20px 28px", borderBottom: i < 3 ? "1px solid var(--line)" : "none" }} className="sched-row">
                 <span className="day" style={{ fontWeight: 600 }}>{s.day}</span>
                 <span className="time" style={{ fontFamily: "var(--font-display)", fontSize: 19 }}>{s.time}</span>
-                <span>{s.group}</span>
+                <span>{s.group}<span className="muted" style={{ display: "block", fontSize: 13 }}>{s.room}</span></span>
                 <span className="chip">{s.zone}</span>
               </div>
             ))}

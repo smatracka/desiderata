@@ -2,8 +2,6 @@
    Desiderata — podstrony
    ZonePage, About, Schedule, Library, News, Recruitment, Contact, Privacy
    ============================================================ */
-const { useState: uS, useMemo: uM } = React;
-
 /* nagłówek podstrony */
 function PageHero({ eyebrow, title, lead, navigate, crumb }) {
   return (
@@ -111,7 +109,7 @@ function AboutPage({ navigate }) {
   return (
     <main id="main" className="page">
       <PageHero eyebrow="O nas" crumb="O nas" navigate={navigate}
-        title="Trzeźwa wspólnota, która wyciąga rękę."
+        title={C.intro.title}
         lead={C.intro.body} />
       <section className="section">
         <div className="wrap">
@@ -157,63 +155,33 @@ function AboutPage({ navigate }) {
   );
 }
 
-/* ---------------- HARMONOGRAM (sortowalny) ---------------- */
+/* ---------------- HARMONOGRAM (spotkania piątkowe) ---------------- */
 function SchedulePage({ navigate }) {
   const C = window.CONTENT;
-  const [sort, setSort] = uS({ key: "dayN", dir: 1 });
-  const [filter, setFilter] = uS("Wszystkie");
-  const types = ["Wszystkie", "Mityng otwarty", "Mityng zamknięty", "Grupa terapeutyczna", "Grupa rodzinna", "Spotkanie otwarte"];
-  const rows = uM(() => {
-    let r = [...C.schedule];
-    if (filter !== "Wszystkie") r = r.filter(s => s.zone === filter);
-    r.sort((a, b) => {
-      let av = a[sort.key], bv = b[sort.key];
-      if (typeof av === "string") return av.localeCompare(bv) * sort.dir;
-      return (av - bv) * sort.dir;
-    });
-    return r;
-  }, [sort, filter]);
-  const th = (key, label) => (
-    <th onClick={() => setSort(s => ({ key, dir: s.key === key ? -s.dir : 1 }))}>
-      {label} {sort.key === key ? (sort.dir === 1 ? "↑" : "↓") : ""}
-    </th>
-  );
+  const M = C.meeting;
   return (
     <main id="main" className="page">
-      <PageHero eyebrow="Harmonogram mityngów" crumb="Harmonogram" navigate={navigate}
-        title="Spotkania przez cały tydzień."
-        lead="Tabela poniżej jest aktualizowana na bieżąco przez wolontariuszy. Kliknij nagłówek kolumny, by posortować, albo zawęź widok po typie spotkania." />
+      <PageHero eyebrow="Spotkania" crumb="Harmonogram" navigate={navigate}
+        title="Spotykamy się w każdy piątek."
+        lead={C.statsNote} />
       <section className="section">
-        <div className="wrap">
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 28 }}>
-            {types.map(t => (
-              <button key={t} className="chip" onClick={() => setFilter(t)}
-                style={{ cursor: "pointer", background: filter === t ? "var(--ink)" : "transparent", color: filter === t ? "var(--on-ink)" : "var(--ink-2)", borderColor: filter === t ? "var(--ink)" : "var(--line-2)" }}>
-                {t}
-              </button>
-            ))}
+        <div className="wrap wrap-narrow">
+          <div className="card" style={{ textAlign: "center", padding: "clamp(36px,5vw,64px)" }}>
+            <p className="eyebrow no-rule" style={{ justifyContent: "center", marginBottom: 18 }}>{M.day}</p>
+            <p style={{ fontFamily: "var(--font-display)", fontSize: "clamp(3rem,7vw,4.5rem)", lineHeight: 1 }}>{M.time}</p>
+            <p className="lead" style={{ marginTop: 20 }}>{M.place}</p>
+            <p className="ink2" style={{ marginTop: 6 }}>{M.addr}</p>
+            <p className="muted" style={{ marginTop: 20, maxWidth: "48ch", marginInline: "auto" }}>{M.note}</p>
           </div>
-          <div className="card" style={{ padding: 0, overflowX: "auto" }}>
-            <table className="sched">
-              <thead><tr>{th("dayN", "Dzień")}{th("time", "Godzina")}{th("group", "Grupa")}{th("zone", "Typ")}<th>Sala</th></tr></thead>
-              <tbody>
-                {rows.map((s, i) => (
-                  <tr key={i}>
-                    <td className="day">{s.day}</td>
-                    <td className="time">{s.time}</td>
-                    <td>{s.group}</td>
-                    <td><span className="chip" style={{ padding: "4px 11px", fontSize: 12.5 }}>{s.zone}</span></td>
-                    <td className="muted">{s.room}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="card" style={{ marginTop: 28, background: "var(--bg-2)" }}>
+            <h2 className="display-m" style={{ fontSize: "1.3rem", marginBottom: 10 }}>{C.intro.title}</h2>
+            <p className="ink2" style={{ marginBottom: 10 }}>{C.intro.body}</p>
+            <p className="ink2">{C.intro.appeal}</p>
+            <button className="btn-link" style={{ marginTop: 14 }} onClick={() => navigate("#/kontakt")}>Skontaktuj się z nami <Icon.arrow size={15} /></button>
           </div>
-          <p className="muted" style={{ fontSize: 14, marginTop: 18, display: "flex", gap: 8, alignItems: "center" }}>
-            <Icon.shield size={17} /> Mityngi otwarte są dostępne dla wszystkich. Mityngi zamknięte — dla osób z problemem alkoholowym.
-          </p>
         </div>
       </section>
+      <CtaBand navigate={navigate} />
     </main>
   );
 }

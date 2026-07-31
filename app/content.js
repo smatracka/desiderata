@@ -20,27 +20,42 @@ window.CONTENT = {
     poem: "Krocz spokojnie wśród zgiełku i pośpiechu — pamiętaj, jaki spokój można znaleźć w ciszy.",
     poemCite: "Desiderata · Max Ehrmann, 1927",
     title: "Jest miejsce, gdzie można odetchnąć.",
-    lead: "Klub Abstynenta w Ozimku to wspólnota ludzi, którzy wybrali trzeźwość — i którzy są tu po to, by wspierać kolejnych. Bez oceniania, bez pośpiechu, z otwartymi drzwiami.",
+    lead: "Spotykamy się w każdy piątek o godz. 17:00 — Klub Zdrowia w Ozimku, ul. Wyzwolenia 41, 46-040 Ozimek. Wstęp wolny. Zapraszamy osoby uzależnione, współuzależnione, DDA oraz wszystkich, którym bliska jest idea trzeźwego życia.",
     ctaPrimary: "Znajdź wsparcie dla siebie",
-    ctaSecondary: "Zobacz harmonogram mityngów",
+    ctaSecondary: "Zobacz szczegóły spotkań",
   },
 
   intro: {
-    eyebrow: "O nas",
-    title: "Trzeźwa wspólnota, która wyciąga rękę.",
-    body: "Od lat tworzymy w Ozimku bezpieczną przestrzeń dla osób uzależnionych, ich rodzin i bliskich. Spotykamy się, rozmawiamy, uczymy się żyć na nowo — krok po kroku. Nie musisz robić tego sam. Wystarczy, że przyjdziesz.",
-    points: [
-      "Spotkania grup wsparcia przez cały tydzień",
-      "Pomoc dla osób uzależnionych, współuzależnionych i DDA",
-      "Warsztaty, biblioteczka terapeutyczna i wydarzenia społeczne",
-    ],
+    eyebrow: "Szukamy lokalu",
+    title: "Szukamy lokalu na Klub Abstynenta!",
+    body: "Naszym celem jest prowadzenie Klubu Abstynenta otwartego codziennie — miejsca, w którym każdego dnia można znaleźć wsparcie, rozmowę i bezpieczną, trzeźwą przestrzeń. Obecnie poszukujemy odpowiedniego lokalu na terenie Ozimka. Do czasu jego pozyskania spotykamy się w każdy piątek o godz. 17:00 w Klubie Zdrowia w Ozimku, ul. Wyzwolenia 41.",
+    appeal: "Jeśli wiesz o lokalu, który mógłby służyć naszej społeczności, lub chcesz pomóc w jego pozyskaniu — skontaktuj się z nami.",
   },
 
   stats: [
-    { num: "30+", lbl: "lat działalności na rzecz trzeźwości w gminie Ozimek" },
+    { num: "30+", lbl: "lat doświadczenia niektórych z nas z problemem uzależnienia" },
     { num: "3", lbl: "strefy wsparcia: nowicjusz, rodzina, DDA" },
-    { num: "12", lbl: "spotkań grup w typowym tygodniu" },
+    { num: "15+", lbl: "aktywnych członków stowarzyszenia" },
   ],
+  statsNote: "Najbliższe spotkania: ul. Wyzwolenia 41, piątek godz. 17:00",
+
+  meeting: {
+    day: "Piątek",
+    time: "17:00",
+    place: "Klub Zdrowia w Ozimku",
+    addr: "ul. Wyzwolenia 41, 46-040 Ozimek",
+    note: "Wstęp wolny. Zapraszamy osoby uzależnione, współuzależnione, DDA oraz wszystkich, którym bliska jest idea trzeźwego życia.",
+  },
+
+  help: {
+    title: "Potrzebujesz pomocy?",
+    lead: "Zadzwoń — po drugiej stronie jest ktoś, kto rozumie.",
+    phones: [
+      { name: "Zbyszek", tel: "792473599", label: "792 473 599" },
+      { name: "Piotrek", tel: "510218363", label: "510 218 363" },
+      { name: "Ania", tel: "577277157", label: "577 277 157", note: "po ukraińsku" },
+    ],
+  },
 
   zones: [
     {
@@ -94,15 +109,7 @@ window.CONTENT = {
   ],
 
   schedule: [
-    { day: "Poniedziałek", dayN: 1, time: "17:00", group: "Grupa AA „Spokój”", zone: "Mityng otwarty", room: "Sala duża" },
-    { day: "Poniedziałek", dayN: 1, time: "18:30", group: "Strefa Nowicjusza", zone: "Spotkanie wprowadzające", room: "Sala mała" },
-    { day: "Wtorek", dayN: 2, time: "17:30", group: "Al-Anon", zone: "Grupa rodzinna", room: "Sala mała" },
-    { day: "Środa", dayN: 3, time: "18:00", group: "Grupa AA „Desiderata”", zone: "Mityng zamknięty", room: "Sala duża" },
-    { day: "Czwartek", dayN: 4, time: "17:00", group: "Warsztat DDA", zone: "Grupa terapeutyczna", room: "Sala mała" },
-    { day: "Czwartek", dayN: 4, time: "19:00", group: "Klub — wieczór przy herbacie", zone: "Spotkanie otwarte", room: "Świetlica" },
-    { day: "Piątek", dayN: 5, time: "18:00", group: "Grupa AA „Krok po kroku”", zone: "Mityng otwarty", room: "Sala duża" },
-    { day: "Sobota", dayN: 6, time: "16:00", group: "Strefa Nowicjusza", zone: "Spotkanie otwarte", room: "Sala mała" },
-    { day: "Niedziela", dayN: 7, time: "17:00", group: "Mityng spikerski", zone: "Mityng otwarty", room: "Sala duża" },
+    { day: "Piątek", dayN: 5, time: "17:00", group: "Spotkanie Klubu Abstynenta", zone: "Spotkanie otwarte", room: "Klub Zdrowia, ul. Wyzwolenia 41" },
   ],
 
   library: [
