@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 export async function makeEnv() {
   return initializeTestEnvironment({
     projectId: "demo-desiderata",
-    firestore: { rules: readFileSync("firestore.rules", "utf8"), host: "127.0.0.1", port: 8080 },
+    firestore: { rules: readFileSync("firestore.rules", "utf8"), host: "127.0.0.1", port: 8081 },
   });
 }
 // auth: undefined => niezalogowany; { sub, email_verified, admin } => token

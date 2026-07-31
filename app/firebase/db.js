@@ -24,6 +24,11 @@ export const DData = {
   async createBook(d) { return (await addDoc(collection(db, "books"), { status: "available", ...d })).id; },
   updateBook(id, d) { return updateDoc(doc(db, "books", id), d); },
   deleteBook(id) { return deleteDoc(doc(db, "books", id)); },
+  // news
+  async listNews() { return rows(await getDocs(query(collection(db, "news"), orderBy("date", "desc")))); },
+  async createNews(d) { return (await addDoc(collection(db, "news"), { ...d, createdAt: serverTimestamp() })).id; },
+  updateNews(id, d) { return updateDoc(doc(db, "news", id), d); },
+  deleteNews(id) { return deleteDoc(doc(db, "news", id)); },
   // reservations
   reserveBook(bookId) { return addDoc(collection(db, "reservations"), { uid: uid(), bookId, status: "pending", createdAt: serverTimestamp() }); },
   cancelReservation(id) { return deleteDoc(doc(db, "reservations", id)); },
