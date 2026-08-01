@@ -250,7 +250,9 @@ function NewsPage({ navigate, lang }) {
           {first && (
             <Reveal>
               <article className="card" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, padding: 0, overflow: "hidden", marginBottom: 48 }}>
-                <Placeholder ratio="16/10" label={C.ui.ph.workshopPhoto} motif="person" style={{ borderRadius: 0, border: "none" }} />
+                <div className="ph" style={{ aspectRatio: "16/10", borderRadius: 0, border: "none" }}>
+                  <Ink name="eye" className="ink-auto" w={160} style={{ opacity: .9 }} aria-hidden="true" />
+                </div>
                 <div style={{ padding: "clamp(28px,4vw,48px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
                     <span className="chip" style={{ padding: "4px 11px", fontSize: 12 }}>{first.tag}</span>

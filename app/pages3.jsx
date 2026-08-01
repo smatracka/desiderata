@@ -61,7 +61,9 @@ function ContactPage({ navigate }) {
                 <p className="muted" style={{ fontSize: 14 }}>{C.ui.contact.rep}: {C.org.rep}</p>
               </div>
             </div>
-            <Placeholder ratio="4/5" label={C.ui.ph.map} motif="grass" />
+            <div className="ph" style={{ aspectRatio: "4/5", position: "relative" }}>
+              <Ink name="figWave" className="ink-auto" w={190} style={{ opacity: .92 }} alt="Postać z uniesioną ręką na powitanie" />
+            </div>
           </div>
         </div>
       </section>

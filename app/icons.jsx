@@ -80,6 +80,9 @@ const Figures = ({ width = 280, color }) => (
 const INK = {
   logo: "img/logo.svg",
   figArms: "img/3.svg",
+  together: "img/4.svg",
+  figWave: "img/7.svg",
+  eye: "img/11.svg",
   figRun: "img/5.svg",
   mouth: "img/6.svg",
   figBurden: "img/7.svg",

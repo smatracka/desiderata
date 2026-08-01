@@ -39,7 +39,9 @@ function HomePage({ navigate, lang }) {
           </div>
         </div>
         <div className="wrap" style={{ marginTop: 64, position: "relative" }}>
-          <Placeholder ratio="21/8" label={C.ui.ph.community} motif="grass" />
+          <div className="ph" style={{ aspectRatio: "21/8", position: "relative" }}>
+            <Ink name="together" className="ink-auto" w={270} style={{ opacity: .92 }} alt="Krąg ludzi trzymających się za ręce" />
+          </div>
           <Ink name="walkTogether" className="ink-auto" w={150}
             style={{ position: "absolute", right: "6%", bottom: -10, opacity: .92 }} />
         </div>
