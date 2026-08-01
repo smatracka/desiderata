@@ -54,7 +54,7 @@ const PL = {
     eyebrow: "Wesprzyj nas",
     title: "Dołącz do nas albo wesprzyj naszą pracę.",
     lead: "Stowarzyszenie utrzymuje się ze składek członkowskich, darowizn i dotacji. Każda forma wsparcia przybliża nas do otwarcia Klubu Abstynenta dostępnego codziennie.",
-    account: "numer konta zostanie podany wkrótce",
+    account: "23 1140 2004 0000 3102 8620 5578 (mBank)",
     accountNote: "W tytule przelewu wpisz odpowiednio: „składka członkowska” lub „darowizna na cele statutowe”.",
     member: {
       title: "Zostań członkiem stowarzyszenia",
@@ -295,7 +295,7 @@ const UA = {
     eyebrow: "Підтримай нас",
     title: "Приєднуйся до нас або підтримай нашу працю.",
     lead: "Товариство існує завдяки членським внескам, пожертвам і грантам. Кожна форма підтримки наближає нас до відкриття Клубу тверезості, доступного щодня.",
-    account: "номер рахунку буде подано незабаром",
+    account: "23 1140 2004 0000 3102 8620 5578 (mBank)",
     accountNote: "У призначенні переказу впиши відповідно: «składka członkowska» (членський внесок) або «darowizna na cele statutowe» (пожертва на статутні цілі).",
     member: {
       title: "Стань членом товариства",
