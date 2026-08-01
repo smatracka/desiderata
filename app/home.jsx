@@ -39,7 +39,7 @@ function HomePage({ navigate, lang }) {
           </div>
         </div>
         <div className="wrap" style={{ marginTop: 64 }}>
-          <div className="ph" style={{ aspectRatio: "21/8" }}>
+          <div className="ph ph-hero" style={{ aspectRatio: "21/8" }}>
             <img className="ph-img" src="img/photos/piknik.jpg" alt={C.ui.ph.picnic} loading="lazy" />
           </div>
         </div>

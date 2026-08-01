@@ -252,7 +252,7 @@ function NewsPage({ navigate, lang }) {
           {news && news.length === 0 && <p className="muted">{C.ui.newsPage.empty}</p>}
           {first && (
             <Reveal>
-              <article className="card" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, padding: 0, overflow: "hidden", marginBottom: 48 }}>
+              <article className="card grid-2" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, padding: 0, overflow: "hidden", marginBottom: 48 }}>
                 <div className="ph" style={{ aspectRatio: "16/10", borderRadius: 0, border: "none" }}>
                   <img className="ph-img" src="img/photos/spacer.webp" alt={C.ui.ph.walk} loading="lazy" />
                 </div>

@@ -141,7 +141,9 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
         </div>
       </div>
 
-      {mobile && (
+      {/* portal: backdrop-filter na headerze tworzy containing block,
+          więc fixed menu musi żyć poza nim */}
+      {mobile && ReactDOM.createPortal(
         <div className="mobile-menu">
           <div className="mm-top">
             <span className="brand-name">Desiderata</span>
@@ -154,12 +156,16 @@ function Header({ route, navigate, lang, setLang, theme, setTheme, fontScale, se
           <a onClick={go("#/biblioteczka")}>{C.ui.nav.library}</a>
           <a onClick={go("#/aktualnosci")}>{C.ui.nav.news}</a>
           <a onClick={go("#/kontakt")}>{C.ui.nav.contact}</a>
+          <a onClick={go("#/wsparcie")}>{C.ui.nav.support}</a>
+          <a onClick={go(user ? "#/konto" : "#/logowanie")}>{user ? (user.displayName || C.ui.nav.account) : C.ui.nav.login}</a>
+          {user && user.isAdmin && <a onClick={go("#/admin")}>{C.ui.nav.panel}</a>}
           <a onClick={go("#/zapisy")} style={{ color: "var(--ink)" }}>{C.ui.nav.signups} →</a>
           <div style={{ display: "flex", gap: 10, marginTop: 24 }}>
             <div className="lang-toggle"><button className={lang === "pl" ? "active" : ""} onClick={() => setLang("pl")}>PL</button><button className={lang === "ua" ? "active" : ""} onClick={() => setLang("ua")}>UA</button></div>
             <button className="tool-btn" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Icon.sun size={19} /> : <Icon.moon size={19} />}</button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );

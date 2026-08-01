@@ -417,21 +417,37 @@ p { margin: 0; }
 .tick-list li { display: flex; gap: 14px; align-items: flex-start; color: var(--ink-2); }
 .tick-list li svg { flex: none; margin-top: 3px; color: var(--ink); width: 20px; height: 20px; }
 
-/* responsive */
+/* responsive
+   Uwaga: układy stron mają grid-template-columns w stylach inline,
+   więc reguły mobilne muszą używać !important, by je nadpisać. */
 @media (max-width: 1040px) {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .nav { display: none; }
   .menu-btn { display: grid; }
 }
 @media (max-width: 900px) {
-  .grid-3, .grid-news { grid-template-columns: 1fr 1fr; }
+  .grid-3, .grid-news { grid-template-columns: 1fr 1fr !important; }
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .hero-grid blockquote { border-left: none !important; padding-left: 0 !important; max-width: var(--measure); }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
-  .grid-3, .grid-2, .grid-news, .footer-grid { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .grid-news, .footer-grid { grid-template-columns: 1fr !important; }
   .stats { gap: 32px; }
   :root { --section-gap: 80px; }
   .header-tools .hide-sm { display: none; }
+
+  /* hero: zdjęcie panoramiczne robi się nieczytelnym paskiem */
+  .ph-hero { aspect-ratio: 16/10 !important; }
+
+  /* wiersz spotkania: dzień|godzina, pod spodem grupa|typ */
+  .sched-row { grid-template-columns: auto 1fr !important; gap: 8px 16px !important; padding: 16px 20px !important; }
+  .sched-row .chip { justify-self: end; align-self: start; }
+
+  /* tabele (panel admina) przewijane zamiast rozpychać stronę */
+  table.sched { display: block; overflow-x: auto; }
+
+  .brand-tag { display: none; }
 }
 
 /* mobile menu */
