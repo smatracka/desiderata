@@ -13,6 +13,7 @@ const firebaseConfig = {
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+auth.languageCode = "pl";
 export const db = getFirestore(app);
 
 const local = ["localhost", "127.0.0.1"].includes(location.hostname);
