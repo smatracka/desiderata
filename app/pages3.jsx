@@ -62,7 +62,7 @@ function ContactPage({ navigate }) {
               </div>
             </div>
             <div className="ph" style={{ aspectRatio: "4/5" }}>
-              <img className="ph-img" src="img/photos/skwer.webp" alt={C.ui.ph.square} loading="lazy" />
+              <img className="ph-img" src="img/photos/pomocna-dlon.webp" alt={C.ui.ph.reach} loading="lazy" />
             </div>
           </div>
         </div>

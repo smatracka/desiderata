@@ -40,7 +40,7 @@ function HomePage({ navigate, lang }) {
         </div>
         <div className="wrap" style={{ marginTop: 64 }}>
           <div className="ph ph-hero" style={{ aspectRatio: "21/8" }}>
-            <img className="ph-img" src="img/photos/piknik.jpg" alt={C.ui.ph.picnic} loading="lazy" />
+            <img className="ph-img" src="img/photos/dlonie-krag.jpg" alt={C.ui.ph.heroHands} loading="lazy" />
           </div>
         </div>
       </section>
@@ -53,7 +53,7 @@ function HomePage({ navigate, lang }) {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }} className="grid-2">
             <Reveal>
               <div className="ph" style={{ aspectRatio: "4/5" }}>
-                <img className="ph-img" src="img/photos/jezioro.webp" alt={C.ui.ph.lake} loading="lazy" />
+                <img className="ph-img" src="img/photos/razem.webp" alt={C.ui.ph.together} loading="lazy" />
               </div>
             </Reveal>
             <Reveal>

@@ -84,6 +84,8 @@ const PL = {
   zones: [
     {
       id: "nowicjusz",
+      photo: "img/photos/pierwszy-krok.webp",
+      photoAlt: "Dłoń i jej cień na jasnej ścianie — wyciągnięta ku drugiej osobie",
       icon: "sprout",
       ink: "figRun",
       name: "Strefa Nowicjusza",
@@ -100,6 +102,8 @@ const PL = {
     },
     {
       id: "al-anon",
+      photo: "img/photos/uscisk.webp",
+      photoAlt: "Bliscy obejmujący się nawzajem ramionami",
       icon: "hands",
       ink: "walkTogether",
       name: "Strefa Al-Anon",
@@ -116,6 +120,8 @@ const PL = {
     },
     {
       id: "dda",
+      photo: "img/photos/dotyk.webp",
+      photoAlt: "Dwie dłonie delikatnie stykające się w półmroku",
       icon: "person",
       ink: "figArms",
       name: "Strefa DDA",
@@ -156,11 +162,11 @@ const PL = {
       loading: "Ładowanie…", available: "Dostępna", borrowed: "Wypożyczona",
     },
     ph: {
-      picnic: "Wspólny piknik pod drzewami — rodziny przy stołach na trawie",
-      lake: "Spokojny brzeg jeziora o zachodzie słońca",
+      heroHands: "Dłonie wielu osób splecione w krąg w promieniach słońca",
+      together: "Grupa przyjaciół obejmująca się ramionami wśród pól",
+      meetingHands: "Dłonie grupy złożone razem na tle nieba",
+      reach: "Dwie dłonie wyciągnięte ku sobie w ciepłym świetle",
       walk: "Grupa podczas wspólnego spaceru wśród drzew",
-      square: "Ludzie odpoczywający na zielonym skwerze w słoneczny dzień",
-      park: "Letnie popołudnie w parku nad wodą",
       photo: "Zdjęcie",
     },
     home: {
@@ -325,6 +331,8 @@ const UA = {
   zones: [
     {
       id: "nowicjusz",
+      photo: "img/photos/pierwszy-krok.webp",
+      photoAlt: "Долоня та її тінь на світлій стіні — простягнута до іншої людини",
       icon: "sprout",
       ink: "figRun",
       name: "Зона новачка",
@@ -341,6 +349,8 @@ const UA = {
     },
     {
       id: "al-anon",
+      photo: "img/photos/uscisk.webp",
+      photoAlt: "Близькі люди, що обіймають одне одного",
       icon: "hands",
       ink: "walkTogether",
       name: "Зона Al-Anon",
@@ -357,6 +367,8 @@ const UA = {
     },
     {
       id: "dda",
+      photo: "img/photos/dotyk.webp",
+      photoAlt: "Дві долоні, що ніжно торкаються у напівтемряві",
       icon: "person",
       ink: "figArms",
       name: "Зона ДДА",
@@ -396,11 +408,11 @@ const UA = {
       loading: "Завантаження…", available: "Доступна", borrowed: "Позичена",
     },
     ph: {
-      picnic: "Спільний пікнік під деревами — родини за столами на траві",
-      lake: "Спокійний берег озера на заході сонця",
+      heroHands: "Долоні багатьох людей, сплетені в коло у променях сонця",
+      together: "Група друзів, що обіймаються серед полів",
+      meetingHands: "Долоні групи, складені разом на тлі неба",
+      reach: "Дві долоні, простягнуті одна до одної в теплому світлі",
       walk: "Група під час спільної прогулянки серед дерев",
-      square: "Люди відпочивають на зеленому сквері в сонячний день",
-      park: "Літній день у парку біля води",
       photo: "Фото",
     },
     home: {

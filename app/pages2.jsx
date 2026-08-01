@@ -59,6 +59,11 @@ function ZonePage({ zoneId, navigate }) {
               </ul>
             </div>
             <aside>
+              {z.photo && (
+                <div className="ph" style={{ aspectRatio: "4/5", marginBottom: 24 }}>
+                  <img className="ph-img" src={z.photo} alt={z.photoAlt || ""} loading="lazy" />
+                </div>
+              )}
               <div className="card" style={{ marginBottom: 24 }}>
                 <h3 className="display-m" style={{ fontSize: "1.25rem", marginBottom: 18 }}>{C.ui.zone.meetings}</h3>
                 {meetings.length ? meetings.map((m, i) => (
@@ -174,7 +179,7 @@ function SchedulePage({ navigate }) {
             <p className="muted" style={{ marginTop: 20, maxWidth: "48ch", marginInline: "auto" }}>{M.note}</p>
           </div>
           <div className="ph" style={{ aspectRatio: "16/9", marginTop: 28 }}>
-            <img className="ph-img" src="img/photos/park.webp" alt={C.ui.ph.park} loading="lazy" />
+            <img className="ph-img" src="img/photos/dlonie-niebo.webp" alt={C.ui.ph.meetingHands} loading="lazy" />
           </div>
           <div className="card" style={{ marginTop: 28, background: "var(--bg-2)" }}>
             <h2 className="display-m" style={{ fontSize: "1.3rem", marginBottom: 10 }}>{C.intro.title}</h2>
