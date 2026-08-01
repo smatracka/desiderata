@@ -38,12 +38,10 @@ function HomePage({ navigate, lang }) {
             </blockquote>
           </div>
         </div>
-        <div className="wrap" style={{ marginTop: 64, position: "relative" }}>
-          <div className="ph" style={{ aspectRatio: "21/8", position: "relative" }}>
-            <Ink name="together" className="ink-auto" w={270} style={{ opacity: .92 }} alt="Krąg ludzi trzymających się za ręce" />
+        <div className="wrap" style={{ marginTop: 64 }}>
+          <div className="ph" style={{ aspectRatio: "21/8" }}>
+            <img className="ph-img" src="img/photos/piknik.jpg" alt={C.ui.ph.picnic} loading="lazy" />
           </div>
-          <Ink name="walkTogether" className="ink-auto" w={150}
-            style={{ position: "absolute", right: "6%", bottom: -10, opacity: .92 }} />
         </div>
       </section>
 
@@ -54,9 +52,8 @@ function HomePage({ navigate, lang }) {
         <div className="wrap">
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }} className="grid-2">
             <Reveal>
-              <div className="ph" style={{ aspectRatio: "4/5", position: "relative" }}>
-                <Ink name="figRun" className="ink-auto" w={130} style={{ opacity: .9 }} />
-                <span className="ph-label">{C.ui.ph.groupMeeting}</span>
+              <div className="ph" style={{ aspectRatio: "4/5" }}>
+                <img className="ph-img" src="img/photos/jezioro.webp" alt={C.ui.ph.lake} loading="lazy" />
               </div>
             </Reveal>
             <Reveal>

@@ -156,8 +156,12 @@ const PL = {
       loading: "Ładowanie…", available: "Dostępna", borrowed: "Wypożyczona",
     },
     ph: {
-      community: "Zdjęcie wspólnoty / wnętrza klubu", groupMeeting: "Spotkanie grupy wsparcia",
-      workshopPhoto: "Zdjęcie z warsztatu", photo: "Zdjęcie", map: "Mapa / zdjęcie wejścia do klubu",
+      picnic: "Wspólny piknik pod drzewami — rodziny przy stołach na trawie",
+      lake: "Spokojny brzeg jeziora o zachodzie słońca",
+      walk: "Grupa podczas wspólnego spaceru wśród drzew",
+      square: "Ludzie odpoczywający na zielonym skwerze w słoneczny dzień",
+      park: "Letnie popołudnie w parku nad wodą",
+      photo: "Zdjęcie",
     },
     home: {
       zonesEyebrow: "Trzy strefy wsparcia", zonesTitle: "Każdy znajdzie tu swoje miejsce.",
@@ -392,8 +396,12 @@ const UA = {
       loading: "Завантаження…", available: "Доступна", borrowed: "Позичена",
     },
     ph: {
-      community: "Фото спільноти / інтер'єру клубу", groupMeeting: "Зустріч групи підтримки",
-      workshopPhoto: "Фото з майстер-класу", photo: "Фото", map: "Мапа / фото входу до клубу",
+      picnic: "Спільний пікнік під деревами — родини за столами на траві",
+      lake: "Спокійний берег озера на заході сонця",
+      walk: "Група під час спільної прогулянки серед дерев",
+      square: "Люди відпочивають на зеленому сквері в сонячний день",
+      park: "Літній день у парку біля води",
+      photo: "Фото",
     },
     home: {
       zonesEyebrow: "Три зони підтримки", zonesTitle: "Кожен знайде тут своє місце.",

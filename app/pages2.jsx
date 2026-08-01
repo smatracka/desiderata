@@ -173,6 +173,9 @@ function SchedulePage({ navigate }) {
             <p className="ink2" style={{ marginTop: 6 }}>{M.addr}</p>
             <p className="muted" style={{ marginTop: 20, maxWidth: "48ch", marginInline: "auto" }}>{M.note}</p>
           </div>
+          <div className="ph" style={{ aspectRatio: "16/9", marginTop: 28 }}>
+            <img className="ph-img" src="img/photos/park.webp" alt={C.ui.ph.park} loading="lazy" />
+          </div>
           <div className="card" style={{ marginTop: 28, background: "var(--bg-2)" }}>
             <h2 className="display-m" style={{ fontSize: "1.3rem", marginBottom: 10 }}>{C.intro.title}</h2>
             <p className="ink2" style={{ marginBottom: 10 }}>{C.intro.body}</p>
@@ -251,7 +254,7 @@ function NewsPage({ navigate, lang }) {
             <Reveal>
               <article className="card" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 0, padding: 0, overflow: "hidden", marginBottom: 48 }}>
                 <div className="ph" style={{ aspectRatio: "16/10", borderRadius: 0, border: "none" }}>
-                  <Ink name="eye" className="ink-auto" w={160} style={{ opacity: .9 }} aria-hidden="true" />
+                  <img className="ph-img" src="img/photos/spacer.webp" alt={C.ui.ph.walk} loading="lazy" />
                 </div>
                 <div style={{ padding: "clamp(28px,4vw,48px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <span style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
